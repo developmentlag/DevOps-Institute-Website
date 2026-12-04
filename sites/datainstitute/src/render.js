@@ -157,12 +157,11 @@ function header(page) {
     <nav class="border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-md" aria-label="Main navigation">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-20 items-center justify-between gap-3">
-          <a href="/" class="flex min-w-0 items-center gap-2.5">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-700 font-heading text-lg font-extrabold text-white">DE</span>
-            <span class="min-w-0 leading-tight">
-              <span class="block truncate font-heading text-base font-extrabold text-slate-900 sm:text-lg">Data Engineering Institute</span>
-              <span class="block truncate text-[11px] font-medium text-slate-500">Thane West classroom</span>
-            </span>
+          <a href="/" class="flex shrink-0 items-center">
+            <picture>
+              <source srcset="/assets/dei/logo.webp" type="image/webp">
+              <img src="/assets/dei/logo.png" alt="Data Engineering Institute logo" width="517" height="160" class="h-10 w-auto">
+            </picture>
           </a>
           <div class="hidden items-center gap-0.5 lg:flex">${simple}
             <div class="ml-2 flex shrink-0 items-center gap-2">
@@ -357,10 +356,10 @@ function footer() {
   return `<footer class="bg-slate-900 text-slate-300" data-testid="site-footer">
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
       <div>
-        <div class="flex items-center gap-3">
-          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-700 font-heading text-lg font-extrabold text-white">DE</span>
-          <span class="font-heading text-lg font-extrabold text-white">Data Engineering Institute</span>
-        </div>
+        <picture>
+          <source srcset="/assets/dei/logo-white.webp" type="image/webp">
+          <img src="/assets/dei/logo-white.png" alt="Data Engineering Institute logo" width="517" height="160" class="h-10 w-auto">
+        </picture>
         <address class="mt-5 text-sm not-italic leading-relaxed">
           <p class="font-semibold text-white">${esc(NAME)}</p>
           <p class="mt-2">${esc(ADDRESS)}</p>
@@ -437,7 +436,11 @@ function renderPage(page, pages) {
 <meta property="og:description" content="${esc(page.description)}">
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="website">
-<link rel="icon" href="/assets/images/favicon.png">
+<meta property="og:image" content="${esc(ORIGIN)}/assets/dei/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(ORIGIN)}/assets/dei/og.png">
+<link rel="icon" href="/assets/dei/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/dei/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">

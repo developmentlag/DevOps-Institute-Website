@@ -18,6 +18,13 @@ function organization() {
     url: `${ORIGIN}/`,
     telephone: PHONE_SCHEMA,
     image: `${ORIGIN}/campus/gbp/gbp-4.jpg`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${ORIGIN}/assets/dei/logo.png`,
+      contentUrl: `${ORIGIN}/assets/dei/logo.png`,
+      width: 517,
+      height: 160,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: ADDRESS,
