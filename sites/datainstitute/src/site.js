@@ -5,6 +5,7 @@ const ORIGIN = "https://www.datainstitute.in";
 const NAME = "Data Engineering Institute";
 const ADDRESS = "2nd Floor, Awfis, Kalpataru Prime, Nehru Nagar, Wagle Industrial Estate, Thane West, Thane 400604";
 const PHONE_DISPLAY = "+91 99870 58393";
+const PHONE_BAR = "099870 58393";
 const PHONE_SCHEMA = "+91-9987058393";
 const PHONE_TEL = "tel:+919987058393";
 const WHATSAPP_NUMBER = "919987058393";
@@ -58,6 +59,7 @@ module.exports = {
   NAME,
   ADDRESS,
   PHONE_DISPLAY,
+  PHONE_BAR,
   PHONE_SCHEMA,
   PHONE_TEL,
   WHATSAPP_NUMBER,

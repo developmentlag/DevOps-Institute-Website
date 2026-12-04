@@ -1,4 +1,14 @@
 (function () {
+  var toggle = document.getElementById("nav-toggle");
+  var menu = document.getElementById("mobile-menu");
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      var willOpen = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !willOpen);
+      toggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+  }
+
   var dialog = document.getElementById("lead-dialog");
   if (!dialog || !dialog.querySelector) return;
   var form = dialog.querySelector("form");

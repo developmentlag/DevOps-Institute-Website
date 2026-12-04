@@ -235,7 +235,7 @@ function checkPage(dir, page, failures) {
   }
   const needsAnswer = page.kind === "course" || page.kind === "locality" || page.kind === "guide";
   if (needsAnswer) {
-    const direct = html.match(/<h1>[^<]*<\/h1>\s*<p data-direct-answer>([^<]*)<\/p>/);
+    const direct = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>\s*<p\b[^>]*data-direct-answer[^>]*>([^<]*)<\/p>/);
     if (!direct) failures.push(`${page.path} summary is not directly below the h1`);
     else {
       const count = words(decode(direct[1]));
@@ -245,8 +245,8 @@ function checkPage(dir, page, failures) {
     if (!html.includes("Last updated: December 2026")) failures.push(`${page.path} missing last updated line`);
   }
   if (page.showAlumni) {
-    const cards = html.split('class="alumni-card"').slice(1);
-    const videos = html.split('class="alumni-video"').slice(1);
+    const cards = html.split(/class="alumni-card[\s"]/).slice(1);
+    const videos = html.split(/class="alumni-video[\s"]/).slice(1);
     if (cards.length !== ALUMNI_STORIES.length) failures.push(`${page.path} has ${cards.length} alumni cards`);
     if (videos.length !== ALUMNI_REELS.length) failures.push(`${page.path} has ${videos.length} alumni videos`);
     for (const chunk of [...cards, ...videos]) {

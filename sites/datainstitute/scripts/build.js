@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const DIST = path.join(ROOT, "dist");
@@ -107,7 +108,12 @@ function build() {
   fs.rmSync(DIST, { recursive: true, force: true });
   copyDir(PUBLIC, DIST);
   fs.mkdirSync(path.join(DIST, "assets/dei"), { recursive: true });
-  fs.copyFileSync(path.join(ROOT, "src/site.css"), path.join(DIST, "assets/dei/site.css"));
+  const tailwind = path.resolve(ROOT, "../../frontend/node_modules/.bin/tailwindcss");
+  execFileSync(
+    tailwind,
+    ["-c", path.join(ROOT, "tailwind.config.js"), "-i", path.join(ROOT, "src/tokens.css"), "-o", path.join(DIST, "assets/dei/site.css"), "--minify"],
+    { cwd: ROOT, stdio: "inherit" },
+  );
   fs.copyFileSync(path.join(ROOT, "src/lead.js"), path.join(DIST, "assets/dei/lead.js"));
   for (const folder of ["campus", "images", "videos", "mentors"]) {
     copyDir(path.join(FRONTEND_PUBLIC, folder), path.join(DIST, folder));
