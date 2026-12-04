@@ -1,17 +1,13 @@
-/** Same tokens as the DevOps Institute site. Content is only the DEI sources, so the DevOps build is unchanged. */
-const dim = require("../../frontend/tailwind.config.js");
-
+/** DEI Tailwind config. Same default palette and the DevOps font stack. It does not load the DevOps config, so CI does not need that app's node_modules. */
 module.exports = {
-  ...dim,
   content: ["./src/**/*.js"],
   theme: {
-    ...dim.theme,
     extend: {
-      ...dim.theme.extend,
       fontFamily: {
         sans: ['"DM Sans"', "system-ui", "sans-serif"],
         heading: ['"Plus Jakarta Sans"', "sans-serif"],
       },
     },
   },
+  plugins: [],
 };

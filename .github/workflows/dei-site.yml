@@ -12,6 +12,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Install the Data Engineering Institute build tools
+        working-directory: sites/datainstitute
+        run: npm install
       - name: Build and validate the Data Engineering Institute site
         run: node sites/datainstitute/scripts/build.js
       - name: Serve the production build

@@ -108,7 +108,14 @@ function build() {
   fs.rmSync(DIST, { recursive: true, force: true });
   copyDir(PUBLIC, DIST);
   fs.mkdirSync(path.join(DIST, "assets/dei"), { recursive: true });
-  const tailwind = path.resolve(ROOT, "../../frontend/node_modules/.bin/tailwindcss");
+  const tailwindCandidates = [
+    path.join(ROOT, "node_modules/.bin/tailwindcss"),
+    path.resolve(ROOT, "../../frontend/node_modules/.bin/tailwindcss"),
+  ];
+  const tailwind = tailwindCandidates.find((file) => fs.existsSync(file));
+  if (!tailwind) {
+    throw new Error("tailwindcss is not installed. From sites/datainstitute run npm install.");
+  }
   execFileSync(
     tailwind,
     ["-c", path.join(ROOT, "tailwind.config.js"), "-i", path.join(ROOT, "src/tokens.css"), "-o", path.join(DIST, "assets/dei/site.css"), "--minify"],

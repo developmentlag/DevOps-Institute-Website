@@ -6,5 +6,8 @@
     "build": "node scripts/build.js",
     "serve": "node scripts/serve.js",
     "indexnow": "node scripts/indexnow.js"
+  },
+  "dependencies": {
+    "tailwindcss": "3.4.17"
   }
 }
