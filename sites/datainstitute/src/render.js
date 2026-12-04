@@ -173,7 +173,7 @@ function header(page) {
           <button type="button" id="nav-toggle" class="inline-flex items-center justify-center rounded-md p-2 text-slate-700 hover:bg-slate-100 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">${MENU_ICON}</button>
         </div>
       </div>
-      <div id="mobile-menu" class="hidden max-h-[calc(100dvh-9rem)] overflow-y-auto border-t border-slate-200 bg-white pb-28 lg:hidden">
+      <div id="mobile-menu" class="hidden max-h-[calc(100dvh-18rem)] overflow-y-auto border-t border-slate-200 bg-white pb-6 lg:hidden">
         <div class="space-y-1 px-4 py-3">
           ${SIMPLE_NAV.map(([path, label]) => `<a href="${esc(path)}" class="block rounded-md px-3 py-2.5 text-sm font-medium ${current === path ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-slate-100"}">${esc(label)}</a>`).join("")}
           ${mobileGroup("Courses", COURSES)}
