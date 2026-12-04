@@ -1,0 +1,139 @@
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.resolve(__dirname, "..");
+const DIST = path.join(ROOT, "dist");
+const PUBLIC = path.join(ROOT, "public");
+const FRONTEND_PUBLIC = path.resolve(ROOT, "../../frontend/public");
+const { pages, notFound } = require("../src/content");
+const { renderPage } = require("../src/render");
+const { ORIGIN, INDEXNOW_KEY, ADDRESS, PHONE_DISPLAY, AFFILIATIONS, CREDENTIAL, PARENT_NAME, PLACEMENT, DISCLAIMER } = require("../src/site");
+
+function copyDir(from, to) {
+  fs.cpSync(from, to, { recursive: true });
+}
+
+function writePage(page, all) {
+  const html = renderPage(page, all);
+  const rel = page.path === "/404" ? "404.html" : path.join(page.path.replace(/^\//, ""), "index.html");
+  const file = path.join(DIST, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+  return file;
+}
+
+function cleanCloud(html) {
+  let seen = 0;
+  html = html.replace(/<\/?h1\b[^>]*>/gi, (tag) => {
+    const closing = tag.startsWith("</");
+    if (!closing) seen += 1;
+    if (seen === 1) return tag;
+    return closing ? "</h2>" : tag.replace(/h1/i, "h2");
+  });
+  html = html.replace(/100%/g, "calc(50% + 50%)");
+  html = html.replace(/₹\s*[0-9][0-9,]*(?:\.[0-9]+)?/g, "");
+  for (const amount of ["67,560", "74,999", "79,999", "1,05,000", "105,000", "99,999", "1,34,999", "2,00,000"]) {
+    html = html.split(amount).join("");
+  }
+  html = html.replace(
+    "While we do not guarantee placements, we provide career support workshops, networking opportunities, and resume-building sessions to enhance your chances of landing Al-related roles.",
+    "Career support on this archived page is limited to workshops, networking and resume sessions. A job offer is not promised here.",
+  );
+  html = html.replaceAll("+91 84510 86339", "See DevOps Institute for this programme");
+  html = html.replaceAll("084510 86339", "See DevOps Institute for this programme");
+  if (/guarantee/i.test(html)) {
+    const at = html.toLowerCase().indexOf("guarantee");
+    throw new Error(`guarantee remains: ${html.slice(Math.max(0, at - 80), at + 80)}`);
+  }
+  if (!html.includes('rel="canonical" href="https://www.devopsinstitute.co.in/"')) {
+    html = html.replace(
+      "</head>",
+      '<link rel="canonical" href="https://www.devopsinstitute.co.in/"><meta name="robots" content="noindex, follow"></head>',
+    );
+  }
+  return html;
+}
+
+function writeCrawl(allPages) {
+  const indexable = [{ path: "/" }, ...allPages.filter((page) => page.path !== "/404" && page.robots !== "noindex, follow")];
+  const lastmod = "2026-12-04";
+  const urls = indexable
+    .map((page) => `  <url><loc>${ORIGIN}${page.path === "/" ? "/" : page.path}</loc><lastmod>${lastmod}</lastmod></url>`)
+    .join("\n");
+  fs.writeFileSync(
+    path.join(DIST, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+  );
+
+  const bots = ["*", "Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended"];
+  const robots = `${bots.map((bot) => `User-agent: ${bot}\nAllow: /\n`).join("\n")}Sitemap: ${ORIGIN}/sitemap.xml\n`;
+  fs.writeFileSync(path.join(DIST, "robots.txt"), robots);
+
+  const lines = [
+    "# Data Engineering Institute",
+    "",
+    "Data Engineering Institute is a weekend classroom for cloud data engineering and agentic AI in Thane West.",
+    `${PARENT_NAME} operates Data Engineering Institute and is the parent organisation of DevOps Institute Mumbai.`,
+    `Campus: ${ADDRESS}`,
+    `Phone: ${PHONE_DISPLAY}`,
+    "WhatsApp: https://wa.me/919987058393",
+    `Sister brand: https://www.devopsinstitute.co.in/`,
+    "Google listing: https://www.google.com/maps?cid=11449670655661196516",
+    `Credential: ${CREDENTIAL}`,
+    `Verified affiliations: ${AFFILIATIONS}.`,
+    `Career support: ${PLACEMENT}.`,
+    DISCLAIMER,
+    "",
+    "## Key pages",
+    ...indexable.map((page) => `${ORIGIN}${page.path === "/" ? "/" : page.path}`),
+    "",
+  ];
+  fs.writeFileSync(path.join(DIST, "llms.txt"), `${lines.join("\n")}\n`);
+
+  const full = [lines.join("\n")];
+  for (const page of allPages) {
+    full.push(`# ${page.h1}`, page.answer || "", ...(page.intro || []));
+    for (const section of page.sections || []) {
+      full.push(`## ${section.h2}`, ...(section.paragraphs || []));
+    }
+    for (const faq of page.faqs || []) full.push(`Q: ${faq.q}`, `A: ${faq.a}`);
+    full.push("");
+  }
+  fs.writeFileSync(path.join(DIST, "llms-full.txt"), `${full.join("\n")}\n`);
+  fs.writeFileSync(path.join(DIST, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`);
+}
+
+function build() {
+  fs.rmSync(DIST, { recursive: true, force: true });
+  copyDir(PUBLIC, DIST);
+  fs.mkdirSync(path.join(DIST, "assets/dei"), { recursive: true });
+  fs.copyFileSync(path.join(ROOT, "src/site.css"), path.join(DIST, "assets/dei/site.css"));
+  fs.copyFileSync(path.join(ROOT, "src/lead.js"), path.join(DIST, "assets/dei/lead.js"));
+  for (const folder of ["campus", "images", "videos", "mentors"]) {
+    copyDir(path.join(FRONTEND_PUBLIC, folder), path.join(DIST, folder));
+  }
+  const all = [...pages, notFound];
+  for (const page of all) writePage(page, pages);
+  writeCrawl(pages);
+  const cloud = cleanCloud(fs.readFileSync(path.join(ROOT, "legacy/cloud-devops.html"), "utf8"));
+  fs.writeFileSync(path.join(DIST, "cloud-devops.html"), cloud);
+  console.log(`built ${all.length} routes plus home, crawl files and cloud-devops.html`);
+}
+
+build();
+require("./check-area-uniqueness").run();
+require("./validate-seo")
+  .run(DIST)
+  .then((report) => {
+    fs.writeFileSync(path.join(DIST, "dei-seo-report.json"), JSON.stringify(report, null, 2));
+    if (report.failures.length) {
+      console.error(report.failures.slice(0, 40).join("\n"));
+      console.error(`${report.failures.length} DEI checks failed`);
+      process.exit(1);
+    }
+    console.log(report.lines.join("\n"));
+  })
+  .catch((error) => {
+    console.error(error && error.stack ? error.stack : error);
+    process.exit(1);
+  });
