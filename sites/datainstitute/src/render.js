@@ -32,7 +32,7 @@ const HERO = {
   webp: "/campus/gbp/gbp-4.webp",
   width: 1080,
   height: 1350,
-  alt: "Classroom batch photograph from sister brand DevOps Institute. Data Engineering Institute teaches at its Thane West campus.",
+  alt: "Classroom batch at DevOps Institute Powai, the sister brand. This photograph is not the Thane West campus.",
 };
 
 const GALLERY = ["gbp-1", "gbp-3", "gbp-6", "gbp-8", "gbp-2", "gbp-7", "gbp-9", "gbp-10"];
@@ -217,11 +217,12 @@ function photo() {
       <source srcset="${HERO.webp}" type="image/webp">
       <img src="${HERO.src}" width="${HERO.width}" height="${HERO.height}" alt="${esc(HERO.alt)}" class="h-[420px] w-full object-cover">
     </picture>
-    <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-slate-100 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-blue-700 shadow-sm">Live batch · Thane West campus</span>
+    <span class="absolute left-4 top-4 inline-flex max-w-[16rem] items-center gap-1.5 rounded-full border border-slate-100 bg-white/95 px-3.5 py-1.5 text-xs font-bold leading-snug text-blue-700 shadow-sm">Sister-brand classroom · DevOps Institute Powai</span>
     <div class="absolute bottom-4 left-4 rounded-xl border border-slate-100 bg-white/95 px-5 py-3.5 shadow-lg">
       <p class="font-heading text-2xl font-extrabold leading-none text-emerald-600">5</p>
       <p class="mt-1 text-xs font-medium text-slate-600">Tier-1 interviews assured</p>
     </div>
+    <figcaption class="border-t border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600">Sister-brand classroom · DevOps Institute Powai</figcaption>
   </figure>`;
 }
 
@@ -292,9 +293,9 @@ function recognitions() {
 }
 
 function gallery() {
-  const alt = "Classroom photograph from sister brand DevOps Institute in Powai. The Data Engineering Institute campus is in Thane West.";
+  const alt = "Classroom photograph from DevOps Institute Powai, the sister brand. Not the Thane West campus.";
   const items = GALLERY.map((id) => `<img src="/campus/gbp/${id}.jpg" alt="${esc(alt)}" width="360" height="240" loading="lazy" class="h-48 w-full rounded-xl object-cover">`).join("");
-  return `<section class="mt-12"><h2 class="font-heading text-2xl font-bold text-slate-900">Classroom photographs from the sister brand</h2><div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">${items}</div></section>`;
+  return `<section class="mt-12"><h2 class="font-heading text-2xl font-bold text-slate-900">Classroom photographs from the sister brand</h2><p class="mt-3 text-sm font-semibold text-slate-600">Sister-brand classroom · DevOps Institute Powai. These photographs are not from Thane West.</p><div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">${items}</div></section>`;
 }
 
 function faqs(page) {
