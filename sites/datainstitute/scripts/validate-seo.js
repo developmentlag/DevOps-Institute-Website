@@ -132,6 +132,10 @@ function checkHome(dir, failures, lines) {
   if (html.includes("Read on LinkedIn")) failures.push("root still contains the broken alumni carousel");
   if (BANNED.test(visible(html))) failures.push("root visible copy contains a banned claim or legacy contact detail");
   if (html.includes("https://iit-ihub.org/data-engineering/")) failures.push("root contains the old canonical URL");
+  const homeCss = fs.readFileSync(path.join(dir, "assets/dei/home.css"), "utf8");
+  if (!homeCss.includes("#page .elementor-element-579316d .elementor-heading-title")) {
+    failures.push("homepage hero heading contrast override is missing");
+  }
   lines.push("PASS root is the Data Engineering Institute homepage");
 }
 

@@ -1216,3 +1216,12 @@ html body .ctab a {
   -webkit-text-fill-color: #fff !important;
   text-shadow: 0 1px 4px rgb(0 0 0 / 85%);
 }
+
+#page .elementor-element-579316d .elementor-heading-title,
+#page .elementor-element-579316d .elementor-heading-title *,
+#page .elementor-element-579316d .elementor-icon-list-text,
+#page .elementor-element-579316d p {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 2px 6px rgb(0 0 0 / 90%) !important;
+}
