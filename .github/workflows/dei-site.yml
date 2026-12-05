@@ -1,0 +1,23 @@
+name: DEI site
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the Data Engineering Institute build tools
+        working-directory: sites/datainstitute
+        run: npm install
+      - name: Build and validate the Data Engineering Institute site
+        run: node sites/datainstitute/scripts/build.js
+      - name: Serve the production build
+        run: node sites/datainstitute/scripts/serve.js &
+      - name: Curl the local production server
+        run: bash scripts/verify-dei-live.sh http://127.0.0.1:4173

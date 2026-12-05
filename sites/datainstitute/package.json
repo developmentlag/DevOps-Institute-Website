@@ -1,0 +1,13 @@
+{
+  "name": "datainstitute",
+  "private": true,
+  "description": "Data Engineering Institute static site. On Vercel set the project root to sites/datainstitute, the build command to node scripts/build.js, and the output directory to dist. Do not point the DevOps Institute project at this folder.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "serve": "node scripts/serve.js",
+    "indexnow": "node scripts/indexnow.js"
+  },
+  "dependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}
