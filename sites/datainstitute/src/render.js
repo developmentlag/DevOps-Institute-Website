@@ -294,6 +294,52 @@ function featuredAlumni() {
     </section>`;
 }
 
+function cloudAIContext() {
+  const topics = [
+    ["01", "Modernise data systems", "Connect existing data sources to repeatable pipelines instead of isolated scripts.", "Industry infographic about legacy enterprise AI systems"],
+    ["02", "Choose cloud compute", "Match storage and processing choices to workload, reliability and budget.", "Cloud infrastructure comparison infographic"],
+    ["03", "Build governed data", "Make permissions, lineage and data quality part of the platform.", "India AI compute infrastructure infographic"],
+    ["04", "Integrate AI tools", "Connect models and business systems through explicit, testable interfaces.", "Examples of AI used in operational systems"],
+    ["05", "Orchestrate workflows", "Coordinate data jobs and AI steps with observable dependencies.", "Infographic about integration and AI orchestration"],
+    ["06", "Operate in production", "Add evaluation, monitoring, recovery and release practices before launch.", "GenAI pilot-to-production infographic"],
+  ];
+  const cards = topics.map(([number, title, copy, alt]) => `<article class="rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+      <img src="/assets/dei/ai-insight-${Number(number)}.avif" alt="${alt}" width="1024" height="1024" loading="lazy" decoding="async" class="aspect-square w-full rounded-lg bg-slate-50 object-contain">
+      <div class="px-1 pb-1 pt-4">
+        <span class="text-xs font-bold tracking-wider text-blue-700">${number}</span>
+        <h3 class="mt-1 font-heading text-lg font-bold text-slate-900">${title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">${copy}</p>
+      </div>
+    </article>`).join("");
+  return `<section class="border-y border-slate-200 bg-slate-50 py-12 sm:py-16" aria-labelledby="cloud-ai-heading">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <p class="text-sm font-bold uppercase tracking-wider text-blue-700">Cloud-native AI</p>
+      <h2 id="cloud-ai-heading" class="mt-2 max-w-3xl font-heading text-3xl font-extrabold tracking-tight text-slate-900">Build AI systems that work beyond the demo</h2>
+      <p class="mt-3 max-w-3xl leading-relaxed text-slate-600">The work spans dependable data foundations, cloud infrastructure, orchestration and production operations. Learn the connected engineering practices, not just model interfaces.</p>
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</div>
+    </div>
+  </section>`;
+}
+
+function programHighlights() {
+  const highlights = [
+    ["Classroom training", "Weekend, instructor-led learning at the Thane West campus."],
+    ["Live project practice", "Build and review data pipelines with SQL, Python and cloud tools."],
+    ["Project feedback", "Practise role-relevant scenarios and strengthen technical problem-solving."],
+    ["IIT Patna certificate", "Earn the Vishlesan iHub programme certificate on completion."],
+  ];
+  const cards = highlights.map(([title, copy]) => `<article class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <span class="block h-1 w-12 rounded-full bg-blue-700"></span>
+      <h3 class="mt-4 font-heading text-lg font-bold text-slate-900">${title}</h3>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">${copy}</p>
+    </article>`).join("");
+  return `<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8" aria-labelledby="program-highlights-heading">
+    <h2 id="program-highlights-heading" class="font-heading text-2xl font-bold text-slate-900">Programme highlights</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">Structured classroom learning, practical work and clear feedback—presented on clean, high-contrast cards.</p>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">${cards}</div>
+  </section>`;
+}
+
 function cohort() {
   const rows = DEI_COHORT_OUTCOMES;
   const body = rows.length
@@ -481,6 +527,7 @@ ${header(page)}
     </div>
   </section>
   ${page.kind === "course" || page.kind === "locality" ? featuredAlumni() : ""}
+  ${page.showCloudAIContext ? cloudAIContext() + programHighlights() : ""}
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     ${page.mentors === false ? "" : mentors()}
     <section class="mt-10">${paragraphs(page.intro)}</section>

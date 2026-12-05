@@ -40,6 +40,7 @@ function course(spec) {
 const pages = [
   course({
     path: "/data-engineering-agentic-ai",
+    showCloudAIContext: true,
     title: "Data Engineering & Agentic AI Course in Mumbai | DEI",
     description:
       "Six-month weekend classroom in Thane West for cloud data engineering and agentic AI, with the IIT Patna Vishlesan iHub certificate.",
