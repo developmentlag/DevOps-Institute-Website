@@ -1195,3 +1195,24 @@ html body .ctab a {
     font-size: 0.82rem;
   }
 }
+
+#curriculum .devops_program-item {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 55%) !important;
+  border-radius: 1rem !important;
+}
+
+#curriculum .devops_program-item .elementor-heading-title,
+#curriculum .devops_program-item .elementor-heading-title *,
+#curriculum .devops_program-item .elementor-widget-heading {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 2px 6px rgb(0 0 0 / 80%) !important;
+}
+
+#curriculum .devops_program-item .elementor-widget-text-editor,
+#curriculum .devops_program-item .elementor-widget-text-editor * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 85%);
+}

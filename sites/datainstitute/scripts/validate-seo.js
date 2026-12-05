@@ -128,6 +128,8 @@ function checkHome(dir, failures, lines) {
   if (!/<h1\b[^>]*>Data Engineering Institute<\/h1>/i.test(html)) failures.push("root h1 is not Data Engineering Institute");
   if (/Choose Your Learning Path/i.test(html)) failures.push("root still contains the programme chooser");
   if (!html.includes('href="/assets/dei/home.css"')) failures.push("root missing DEI homepage stylesheet");
+  if (html.includes("Cloud-Native AI Is Now the Default")) failures.push("root still contains the unwanted AI carousel");
+  if (html.includes("Read on LinkedIn")) failures.push("root still contains the broken alumni carousel");
   if (BANNED.test(visible(html))) failures.push("root visible copy contains a banned claim or legacy contact detail");
   if (html.includes("https://iit-ihub.org/data-engineering/")) failures.push("root contains the old canonical URL");
   lines.push("PASS root is the Data Engineering Institute homepage");

@@ -56,8 +56,39 @@ function cleanCloud(html) {
   return html;
 }
 
+function removeElementById(html, id) {
+  return removeElementByAttribute(html, "id", id);
+}
+
+function removeElementByAttribute(html, attribute, value) {
+  const opening = new RegExp(`<([a-z][\\w:-]*)\\b(?=[^>]*\\b${attribute}=["']${value}["'])[^>]*>`, "i");
+  const match = opening.exec(html);
+  if (!match) throw new Error(`Homepage element ${attribute}="${value}" was not found`);
+  const tagName = match[1].toLowerCase();
+  const tags = /<\/?([a-z][\w:-]*)\b[^>]*>/gi;
+  const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+  tags.lastIndex = match.index;
+  let depth = 0;
+  let end = -1;
+  let tag;
+  while ((tag = tags.exec(html))) {
+    if (tag[1].toLowerCase() !== tagName) continue;
+    if (tag[0].startsWith("</")) depth -= 1;
+    else if (!voidTags.has(tagName) && !tag[0].endsWith("/>")) depth += 1;
+    if (depth === 0) {
+      end = tags.lastIndex;
+      break;
+    }
+  }
+  if (end < 0) throw new Error(`Homepage element ${attribute}="${value}" is not balanced`);
+  return html.slice(0, match.index) + html.slice(end);
+}
+
 function buildHome() {
   let html = fs.readFileSync(path.join(LEGACY_HOME, "index.html"), "utf8");
+  html = removeElementById(html, "problem");
+  html = removeElementById(html, "jobExperience");
+  html = removeElementByAttribute(html, "data-id", "0190bec");
   html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Data Engineering Institute | Data Engineering &amp; Agentic AI</title>");
   html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i, `<link rel="canonical" href="${ORIGIN}/">`);
   html = html.replace(
