@@ -147,7 +147,7 @@ function header(page) {
       .map(([path, label]) => `<a href="${esc(path)}" class="block rounded-md px-3 py-2.5 text-sm font-medium ${current === path ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-slate-100"}">${esc(label)}</a>`)
       .join("")}`;
   return `<header class="sticky top-0 z-50">
-    <div class="border-b border-blue-900 bg-blue-800 text-blue-100">
+    <div class="border-b border-blue-700 bg-blue-700 text-blue-100">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-xs sm:px-6 sm:text-sm lg:px-8">
         <a href="${PHONE_TEL}" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-blue-200">${PHONE_ICON}<span>${esc(PHONE_BAR)}</span></a>
         <p class="hidden items-center gap-1.5 truncate md:inline-flex">${PIN_ICON}<span>${esc(ADDRESS)}</span></p>
