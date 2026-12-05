@@ -97,6 +97,26 @@ async function compareLive(failures, lines) {
     if (!res.ok) throw new Error(`${url} returned ${res.status}`);
     const live = Buffer.from(await res.arrayBuffer());
     const ours = fs.readFileSync(file);
+    if (url.endsWith("/assets/js/homepage.js")) {
+      const normalizeDevopsLinks = (value) =>
+        Buffer.from(value.toString("utf8")
+          .replace('mentors:lE,href:"https://www.devopsinstitute.co.in/"', 'mentors:lE,href:"cloud-devops.html"')
+          .replace(
+            'href:"https://www.devopsinstitute.co.in/",className:"hover:text-foreground transition-colors",children:"Website"',
+            'href:"cloud-devops.html",className:"hover:text-foreground transition-colors",children:"Website"',
+          ));
+      const homeJs = ours.toString("utf8");
+      const linkCount = homeJs.split('href:"https://www.devopsinstitute.co.in/"').length - 1;
+      if (linkCount !== 2 || homeJs.includes('href:"cloud-devops.html"')) {
+        failures.push("homepage DevOps links must point directly to DevOps Institute");
+      }
+      if (!normalizeDevopsLinks(live).equals(normalizeDevopsLinks(ours))) {
+        failures.push(`home diff is not zero for ${url} apart from approved DevOps links`);
+      } else {
+        lines.push(`PASS home asset matches live except approved DevOps links ${url}`);
+      }
+      continue;
+    }
     if (!live.equals(ours)) failures.push(`home diff is not zero for ${url}`);
     else lines.push(`PASS home diff zero ${url}`);
   }
@@ -117,7 +137,7 @@ function checkConfig(failures, lines) {
     if (!blob.includes(item)) failures.push(`vercel.json missing ${item}`);
   }
   const htmlRule = config.redirects.find((rule) => rule.source === "/data-engineering-agentic-ai.html");
-  if (!htmlRule || htmlRule.permanent !== true) failures.push("html extension redirect is not a 301");
+  if (!htmlRule || htmlRule.permanent !== true) failures.push("html extension redirect is not permanent");
   lines.push("PASS redirect config in vercel.json");
 }
 

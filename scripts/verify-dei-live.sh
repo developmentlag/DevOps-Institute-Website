@@ -29,6 +29,7 @@ wait_for_server() {
 status_of() { printf '%s' "$1" | tr -d '\r' | awk 'BEGIN{IGNORECASE=1} /^HTTP/{code=$2} END{print code}'; }
 location_of() { printf '%s' "$1" | tr -d '\r' | awk 'BEGIN{IGNORECASE=1} /^Location:/{sub(/\r/,""); print $2}'; }
 ctype_of() { printf '%s' "$1" | tr -d '\r' | awk 'BEGIN{IGNORECASE=1} /^Content-Type:/{sub(/^[^:]*:[[:space:]]*/,""); print; exit}'; }
+is_permanent_redirect() { [[ "$1" == "301" || "$1" == "308" ]]; }
 
 if ! wait_for_server; then
   bad "server did not respond at $BASE/"
@@ -47,10 +48,10 @@ if [[ "$NAME" == "127.0.0.1" || "$NAME" == "localhost" ]]; then
   APEX_CODE="$(status_of "$APEX")"
   APEX_LOC="$(location_of "$APEX")"
   note "curl -I -H 'Host: datainstitute.in' $BASE$PATH_SAMPLE -> $APEX_CODE $APEX_LOC"
-  if [[ "$APEX_CODE" == "301" && "$APEX_LOC" == "https://www.datainstitute.in/data-engineering-agentic-ai" ]]; then
-    ok "apex to www 301 preserves the path"
+  if is_permanent_redirect "$APEX_CODE" && [[ "$APEX_LOC" == "https://www.datainstitute.in/data-engineering-agentic-ai" ]]; then
+    ok "apex to www permanent redirect preserves the path"
   else
-    bad "apex to www 301 preserves the path (got $APEX_CODE $APEX_LOC)"
+    bad "apex to www permanent redirect preserves the path (got $APEX_CODE $APEX_LOC)"
   fi
 
   HTTP_HEADERS=(-sI -H "Host: www.datainstitute.in" -H "X-Forwarded-Proto: http" "$BASE$PATH_SAMPLE")
@@ -58,10 +59,10 @@ if [[ "$NAME" == "127.0.0.1" || "$NAME" == "localhost" ]]; then
   HTTP_CODE="$(status_of "$HTTP_RES")"
   HTTP_LOC="$(location_of "$HTTP_RES")"
   note "curl -I -H 'Host: www.datainstitute.in' -H 'X-Forwarded-Proto: http' $BASE$PATH_SAMPLE -> $HTTP_CODE $HTTP_LOC"
-  if [[ "$HTTP_CODE" == "301" && "$HTTP_LOC" == "https://www.datainstitute.in/data-engineering-agentic-ai" ]]; then
-    ok "http to https 301"
+  if is_permanent_redirect "$HTTP_CODE" && [[ "$HTTP_LOC" == "https://www.datainstitute.in/data-engineering-agentic-ai" ]]; then
+    ok "http to https permanent redirect"
   else
-    bad "http to https 301 (got $HTTP_CODE $HTTP_LOC)"
+    bad "http to https permanent redirect (got $HTTP_CODE $HTTP_LOC)"
   fi
 else
   HTTP_URL="http://${HOST}${PATH_SAMPLE}"
@@ -69,24 +70,24 @@ else
   HTTP_CODE="$(status_of "$HTTP_RES")"
   HTTP_LOC="$(location_of "$HTTP_RES")"
   note "curl -I $HTTP_URL -> $HTTP_CODE $HTTP_LOC"
-  if [[ "$HTTP_CODE" == "301" && "$HTTP_LOC" == https://* ]]; then
-    ok "http to https 301"
+  if is_permanent_redirect "$HTTP_CODE" && [[ "$HTTP_LOC" == https://* ]]; then
+    ok "http to https permanent redirect"
   else
-    bad "http to https 301 (got $HTTP_CODE $HTTP_LOC)"
+    bad "http to https permanent redirect (got $HTTP_CODE $HTTP_LOC)"
   fi
   if [[ "$NAME" == "www.datainstitute.in" || "$NAME" == "datainstitute.in" ]]; then
     APEX_RES="$(curl -sI --max-time 20 "https://datainstitute.in${PATH_SAMPLE}")"
     APEX_CODE="$(status_of "$APEX_RES")"
     APEX_LOC="$(location_of "$APEX_RES")"
     note "curl -I https://datainstitute.in${PATH_SAMPLE} -> $APEX_CODE $APEX_LOC"
-    if [[ "$APEX_CODE" == "301" && "$APEX_LOC" == "https://www.datainstitute.in/data-engineering-agentic-ai" ]]; then
-      ok "apex to www 301 preserves the path"
+    if is_permanent_redirect "$APEX_CODE" && [[ "$APEX_LOC" == "https://www.datainstitute.in/data-engineering-agentic-ai" ]]; then
+      ok "apex to www permanent redirect preserves the path"
     else
-      bad "apex to www 301 preserves the path (got $APEX_CODE $APEX_LOC)"
+      bad "apex to www permanent redirect preserves the path (got $APEX_CODE $APEX_LOC)"
     fi
   else
     note "SKIP apex DNS check; base host is $NAME and the apex domain is not attached"
-    bad "apex to www 301 preserves the path (domain not attached to this host)"
+    bad "apex to www permanent redirect preserves the path (domain not attached to this host)"
   fi
 fi
 
@@ -94,10 +95,10 @@ HTML_RES="$(curl -sI "$BASE/data-engineering-agentic-ai.html")"
 HTML_CODE="$(status_of "$HTML_RES")"
 HTML_LOC="$(location_of "$HTML_RES")"
 note "curl -I $BASE/data-engineering-agentic-ai.html -> $HTML_CODE $HTML_LOC"
-if [[ "$HTML_CODE" == "301" && "$HTML_LOC" == */data-engineering-agentic-ai ]]; then
-  ok "/data-engineering-agentic-ai.html 301 to the clean URL"
+if is_permanent_redirect "$HTML_CODE" && [[ "$HTML_LOC" == */data-engineering-agentic-ai ]]; then
+  ok "/data-engineering-agentic-ai.html permanent redirect to the clean URL"
 else
-  bad "/data-engineering-agentic-ai.html 301 to the clean URL (got $HTML_CODE $HTML_LOC)"
+  bad "/data-engineering-agentic-ai.html permanent redirect to the clean URL (got $HTML_CODE $HTML_LOC)"
 fi
 
 MISS="$(curl -sI "$BASE/this-page-does-not-exist-dei")"
@@ -133,6 +134,14 @@ if [[ "$ROBOTS_OK" == "1" ]] && printf '%s' "$ROBOTS" | grep -q "Sitemap: https:
   ok "robots allows AI crawlers and lists the sitemap"
 else
   [[ "$ROBOTS_OK" == "1" ]] && bad "robots sitemap line"
+fi
+
+HOME_SCRIPT="$(curl -fsS "$BASE/assets/js/homepage.js")"
+DEVOPS_LINKS="$(printf '%s' "$HOME_SCRIPT" | grep -oF 'href:"https://www.devopsinstitute.co.in/"' | wc -l | tr -d ' ')"
+if [[ "$DEVOPS_LINKS" == "2" ]] && ! printf '%s' "$HOME_SCRIPT" | grep -qF 'href:"cloud-devops.html"'; then
+  ok "DevOps home links point directly to DevOps Institute"
+else
+  bad "DevOps home links point directly to DevOps Institute"
 fi
 
 CLOUD="$(curl -fsS "$BASE/cloud-devops.html")"
