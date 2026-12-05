@@ -84,7 +84,7 @@ function icon(paths, cls) {
 const PHONE_ICON = icon('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>', "h-4 w-4 shrink-0");
 const PIN_ICON = icon('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>', "h-3.5 w-3.5 shrink-0 text-blue-200");
 const PIN_BADGE = icon('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>', "h-3.5 w-3.5 shrink-0 text-blue-700");
-const CHECK_ICON = icon('<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/>', "h-4 w-4 shrink-0 text-emerald-600");
+const CHECK_ICON = icon('<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/>', "h-4 w-4 shrink-0 text-blue-700");
 const CHAT_ICON = icon('<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>', "h-4 w-4 shrink-0");
 const MENU_ICON = icon('<path d="M4 6h16M4 12h16M4 18h16"/>', "h-6 w-6");
 const CHEVRON = icon('<path d="m6 9 6 6 6-6"/>', "h-4 w-4 shrink-0 text-slate-500 transition-transform group-open:rotate-180");
@@ -147,7 +147,7 @@ function header(page) {
       .map(([path, label]) => `<a href="${esc(path)}" class="block rounded-md px-3 py-2.5 text-sm font-medium ${current === path ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-slate-100"}">${esc(label)}</a>`)
       .join("")}`;
   return `<header class="sticky top-0 z-50">
-    <div class="border-b border-blue-700 bg-blue-700 text-blue-100">
+    <div class="border-b border-blue-900 bg-blue-800 text-blue-100">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-xs sm:px-6 sm:text-sm lg:px-8">
         <a href="${PHONE_TEL}" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-blue-200">${PHONE_ICON}<span>${esc(PHONE_BAR)}</span></a>
         <p class="hidden items-center gap-1.5 truncate md:inline-flex">${PIN_ICON}<span>${esc(ADDRESS)}</span></p>
@@ -165,7 +165,7 @@ function header(page) {
           </a>
           <div class="hidden items-center gap-0.5 lg:flex">${simple}
             <div class="ml-2 flex shrink-0 items-center gap-2">
-              <a href="${esc(href)}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#25D366] px-3.5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-[#20bd5a]">${CHAT_ICON}WhatsApp</a>
+              <a href="${esc(href)}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-blue-800">${CHAT_ICON}WhatsApp</a>
               <a href="${PHONE_TEL}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-blue-800">${PHONE_ICON}Call Now</a>
             </div>
           </div>
@@ -177,7 +177,7 @@ function header(page) {
           ${SIMPLE_NAV.map(([path, label]) => `<a href="${esc(path)}" class="block rounded-md px-3 py-2.5 text-sm font-medium ${current === path ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-slate-100"}">${esc(label)}</a>`).join("")}
           ${mobileGroup("Courses", COURSES)}
           ${mobileGroup("Locations", LOCATIONS)}
-          <a href="${esc(href)}" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-3 py-3 text-sm font-semibold text-white">${CHAT_ICON}WhatsApp</a>
+          <a href="${esc(href)}" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-3 py-3 text-sm font-semibold text-white hover:bg-blue-800">${CHAT_ICON}WhatsApp</a>
           <a href="${PHONE_TEL}" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-700 px-3 py-3 text-sm font-semibold text-white">${PHONE_ICON}Call Now</a>
         </div>
       </div>
@@ -218,7 +218,7 @@ function photo() {
     </picture>
     <span class="absolute left-4 top-4 inline-flex max-w-[16rem] items-center gap-1.5 rounded-full border border-slate-100 bg-white/95 px-3.5 py-1.5 text-xs font-bold leading-snug text-blue-700 shadow-sm">Sister-brand classroom · DevOps Institute Powai</span>
     <div class="absolute bottom-4 left-4 rounded-xl border border-slate-100 bg-white/95 px-5 py-3.5 shadow-lg">
-      <p class="font-heading text-2xl font-extrabold leading-none text-emerald-600">5</p>
+      <p class="font-heading text-2xl font-extrabold leading-none text-blue-700">5</p>
       <p class="mt-1 text-xs font-medium text-slate-600">Tier-1 interviews assured</p>
     </div>
     <figcaption class="border-t border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600">Sister-brand classroom · DevOps Institute Powai</figcaption>
@@ -273,6 +273,24 @@ function alumni() {
       <p class="mt-3 text-slate-700">These videos and cards keep the person's actual Cloud, DevOps or SRE role. They are not presented as Data Engineering Institute outcomes.</p>
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${videos}</div>
       <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</div>
+    </section>`;
+}
+
+function featuredAlumni() {
+  const cards = ALUMNI_STORIES.slice(0, 3).map((story) => `<article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <img src="${esc(story.photo)}" width="96" height="96" alt="" loading="lazy" class="h-16 w-16 rounded-full object-cover">
+      <h3 class="mt-3 font-heading text-lg font-bold text-slate-900">${esc(story.name)}</h3>
+      <p class="text-sm font-medium text-slate-700">${esc(story.role)} · ${esc(story.company)}</p>
+      <a class="mt-2 inline-flex text-sm font-semibold text-blue-700" href="${esc(story.linkedin)}">LinkedIn profile</a>
+    </article>`).join("");
+  return `<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8" id="placement-stories">
+      <h2 class="font-heading text-2xl font-bold text-slate-900">Placement success stories</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600">Verified DevOps Institute sister-brand outcomes in Cloud, DevOps and SRE roles. These are not Data Engineering Institute placements.</p>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</div>
+      <details class="mt-5 rounded-xl border border-slate-200 bg-white px-4">
+        <summary class="cursor-pointer py-4 font-semibold text-slate-900">View all verified alumni stories and videos</summary>
+        <div class="pb-4">${alumni()}</div>
+      </details>
     </section>`;
 }
 
@@ -344,7 +362,7 @@ function dialog(page) {
       <label class="mt-4 block text-sm font-semibold text-slate-800">Name <input name="name" autocomplete="name" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"></label>
       <label class="mt-3 block text-sm font-semibold text-slate-800">Current Role <input name="role" autocomplete="organization-title" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"></label>
       <label class="mt-3 block text-sm font-semibold text-slate-800">Track <select name="track" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal">${options}</select></label>
-      <button class="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-[#25D366] py-3 text-sm font-semibold text-white" type="submit">Continue on WhatsApp</button>
+      <button class="mt-4 inline-flex w-full items-center justify-center rounded-lg bg-blue-700 py-3 text-sm font-semibold text-white hover:bg-blue-800" type="submit">Continue on WhatsApp</button>
       <button class="mt-2 inline-flex w-full items-center justify-center rounded-lg border border-slate-300 py-3 text-sm font-semibold" type="button" onclick="document.getElementById('lead-dialog').close()">Close</button>
     </form>
   </dialog>`;
@@ -381,7 +399,7 @@ function footer() {
         <p class="mt-4 text-sm">${esc(ADDRESS)}</p>
         <div class="mt-4 flex flex-wrap gap-2.5">
           <a class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700" href="${esc(GBP_URL)}">${PIN_ICON}View on Google</a>
-          <a class="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#20bd5a]" href="https://wa.me/919987058393">${CHAT_ICON}WhatsApp</a>
+          <a class="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800" href="https://wa.me/919987058393">${CHAT_ICON}WhatsApp</a>
         </div>
         <a class="mt-3 inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800" href="${PHONE_TEL}">${PHONE_ICON}Call ${esc(PHONE_BAR)}</a>
       </div>
@@ -403,7 +421,7 @@ function sticky(page) {
 }
 
 function floating(page) {
-  return `<a href="${esc(leadHref(page))}" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" class="fixed bottom-40 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 font-semibold text-white shadow-lg hover:bg-[#20bd5a]">${CHAT_ICON}<span class="hidden sm:inline">WhatsApp Us</span></a>`;
+  return `<a href="${esc(leadHref(page))}" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp" class="fixed bottom-40 right-4 z-40 inline-flex items-center gap-2 rounded-full bg-blue-700 px-4 py-3 font-semibold text-white shadow-lg hover:bg-blue-800">${CHAT_ICON}<span class="hidden sm:inline">WhatsApp Us</span></a>`;
 }
 
 function renderPage(page, pages) {
@@ -462,13 +480,14 @@ ${header(page)}
       ${highlights()}
     </div>
   </section>
+  ${page.kind === "course" || page.kind === "locality" ? featuredAlumni() : ""}
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     ${page.mentors === false ? "" : mentors()}
     <section class="mt-10">${paragraphs(page.intro)}</section>
     ${sections}
     ${cta}
     ${recognitions()}
-    ${page.showAlumni ? alumni() : ""}
+    ${page.path === "/placements" && page.showAlumni ? alumni() : ""}
     ${page.showCohort ? cohort() : ""}
     ${faqs(page)}
     ${gallery()}
