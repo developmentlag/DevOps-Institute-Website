@@ -17,7 +17,7 @@ const {
 } = require("../src/site");
 
 const BANNED = /guarantee|guaranteed|100%|99,999|1,34,999|2,00,000|67,560|74,999|1\.25 lakh|1\.25L|084510|8451086339|84510|Futurense|TODO|₹|\[EMI_TBD\]/i;
-const HOME_FILES = ["index.html", "assets/js/homepage.js", "assets/css/homepage.css"];
+const HOME_FILES = ["assets/js/homepage.js", "assets/css/homepage.css"];
 
 function decode(value) {
   return String(value)
@@ -88,7 +88,6 @@ function homeExceptions(dir) {
 
 async function compareLive(failures, lines) {
   const targets = [
-    ["https://www.datainstitute.in/", path.resolve(__dirname, "../public/index.html")],
     ["https://www.datainstitute.in/assets/js/homepage.js", path.resolve(__dirname, "../public/assets/js/homepage.js")],
     ["https://www.datainstitute.in/assets/css/homepage.css", path.resolve(__dirname, "../public/assets/css/homepage.css")],
   ];
@@ -120,6 +119,18 @@ async function compareLive(failures, lines) {
     if (!live.equals(ours)) failures.push(`home diff is not zero for ${url}`);
     else lines.push(`PASS home diff zero ${url}`);
   }
+}
+
+function checkHome(dir, failures, lines) {
+  const html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  if (!html.includes("<title>Data Engineering Institute |")) failures.push("root title is not the DEI homepage");
+  if (!html.includes(`rel="canonical" href="${ORIGIN}/"`)) failures.push("root canonical is not the DEI homepage");
+  if (!/<h1\b[^>]*>Data Engineering Institute<\/h1>/i.test(html)) failures.push("root h1 is not Data Engineering Institute");
+  if (/Choose Your Learning Path/i.test(html)) failures.push("root still contains the programme chooser");
+  if (!html.includes('href="/assets/dei/home.css"')) failures.push("root missing DEI homepage stylesheet");
+  if (BANNED.test(visible(html))) failures.push("root visible copy contains a banned claim or legacy contact detail");
+  if (html.includes("https://iit-ihub.org/data-engineering/")) failures.push("root contains the old canonical URL");
+  lines.push("PASS root is the Data Engineering Institute homepage");
 }
 
 function checkConfig(failures, lines) {
@@ -310,6 +321,7 @@ function checkPeople(failures) {
 async function run(dir) {
   const failures = [];
   const lines = [];
+  checkHome(dir, failures, lines);
   checkConfig(failures, lines);
   checkCrawl(dir, failures);
   checkPeople(failures);
@@ -330,7 +342,7 @@ async function run(dir) {
     failures.push(`home live compare failed: ${error.message}`);
   }
   if (!failures.some((item) => item.startsWith("home diff") || item.startsWith("home live"))) {
-    lines.push("PASS home page diff against live is zero");
+    lines.push("PASS legacy chooser assets match live");
   }
   return { failures, lines };
 }

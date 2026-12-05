@@ -184,12 +184,12 @@ for ROUTE in "${ROUTES[@]}"; do
 done
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-if [[ -f "$ROOT/sites/datainstitute/public/index.html" ]]; then
+if [[ -f "$ROOT/sites/datainstitute/dist/index.html" ]]; then
   curl -fsS "$BASE/" -o "$TMP/home.html"
-  if cmp -s "$TMP/home.html" "$ROOT/sites/datainstitute/public/index.html"; then
-    ok "served home page matches the vendored live snapshot"
+  if cmp -s "$TMP/home.html" "$ROOT/sites/datainstitute/dist/index.html"; then
+    ok "served home page matches the generated DEI homepage"
   else
-    bad "served home page matches the vendored live snapshot"
+    bad "served home page matches the generated DEI homepage"
   fi
 fi
 
