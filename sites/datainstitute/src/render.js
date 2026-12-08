@@ -9,7 +9,6 @@ const {
   GBP_URL,
   SISTER_URL,
   PARENT_LINE,
-  SISTER_LABEL,
   PLACEMENT,
   DISCLAIMER,
   RATING_LINE,
@@ -23,9 +22,9 @@ const {
   leadHref,
 } = require("./site");
 const { MENTORS } = require("./mentors");
-const { ALUMNI_REELS, ALUMNI_STORIES } = require("./alumni");
 const { DEI_COHORT_OUTCOMES } = require("./deiCohortOutcomes");
 const { buildGraph } = require("./schema");
+const { renderSocialProofSections } = require("./socialProof");
 
 const HERO = {
   src: "/campus/gbp/gbp-4.jpg",
@@ -36,14 +35,6 @@ const HERO = {
 };
 
 const GALLERY = ["gbp-1", "gbp-3", "gbp-6", "gbp-8", "gbp-2", "gbp-7", "gbp-9", "gbp-10"];
-
-const RECOGNITIONS = [
-  ["IIT Patna (Vishlesan iHub)", "/images/certifications/iit-patna-vishlesan.png", "IIT Patna Vishlesan iHub mark"],
-  ["NASSCOM", "/images/certifications/nasscom.svg", "NASSCOM mark"],
-  ["IBM", "/images/certifications/ibm.svg", "IBM mark"],
-  ["Govt. of India (MeitY)", "/images/certifications/emblem-india.svg", "Government of India emblem"],
-  ["IIT and Microsoft collaboration", "/images/certifications/microsoft.svg", "Microsoft mark"],
-];
 
 const COURSES = [
   ["/data-engineering-agentic-ai", "Cloud Data Engineering & Agentic AI"],
@@ -129,7 +120,7 @@ function dropdown(label, links, current) {
     .join("");
   return `<div class="relative group">
     <button type="button" class="${linkClass(active)} inline-flex items-center gap-1" aria-haspopup="true">${esc(label)}</button>
-    <div class="invisible absolute left-0 top-full z-50 mt-1 w-72 rounded-lg border border-slate-200 bg-white py-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">${items}</div>
+    <div class="invisible absolute left-0 top-full z-50 w-72 rounded-lg border border-slate-200 bg-white py-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">${items}</div>
   </div>`;
 }
 
@@ -146,7 +137,7 @@ function header(page) {
     `<p class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-slate-400">${esc(title)}</p>${links
       .map(([path, label]) => `<a href="${esc(path)}" class="block rounded-md px-3 py-2.5 text-sm font-medium ${current === path ? "bg-blue-50 text-blue-700" : "text-slate-700 hover:bg-slate-100"}">${esc(label)}</a>`)
       .join("")}`;
-  return `<header class="sticky top-0 z-50">
+  return `<header id="dei-site-header" class="sticky top-0 z-50">
     <div class="border-b border-blue-900 bg-blue-800 text-blue-100">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 text-xs sm:px-6 sm:text-sm lg:px-8">
         <a href="${PHONE_TEL}" class="inline-flex items-center gap-1.5 font-semibold text-white hover:text-blue-200">${PHONE_ICON}<span>${esc(PHONE_BAR)}</span></a>
@@ -165,8 +156,8 @@ function header(page) {
           </a>
           <div class="hidden items-center gap-0.5 lg:flex">${simple}
             <div class="ml-2 flex shrink-0 items-center gap-2">
-              <a href="${esc(href)}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-blue-800">${CHAT_ICON}WhatsApp</a>
-              <a href="${PHONE_TEL}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-blue-800">${PHONE_ICON}Call Now</a>
+              <a href="${esc(href)}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-blue-800">${CHAT_ICON}<span class="dei-header-cta-label">WhatsApp</span></a>
+              <a href="${PHONE_TEL}" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-700 px-3.5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-blue-800">${PHONE_ICON}<span class="dei-header-cta-label">Call Now</span></a>
             </div>
           </div>
           <button type="button" id="nav-toggle" class="inline-flex items-center justify-center rounded-md p-2 text-slate-700 hover:bg-slate-100 lg:hidden" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">${MENU_ICON}</button>
@@ -210,7 +201,13 @@ function highlights() {
   return `<div class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">${cards}</div><p class="mt-3 text-sm text-slate-600"><a class="font-semibold text-blue-700" href="${esc(GBP_URL)}">${esc(RATING_LINE)}</a> on the Google listing.</p>`;
 }
 
-function photo() {
+function photo(page) {
+  if (page.isHomepage) {
+    return `<figure class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xl">
+      <img src="/assets/iit-ihub.org/wp-content/uploads/2026/04/IMG20250628120548-scaled.jpg" width="1600" height="900" alt="Learners working on laptops in a classroom" class="aspect-video w-full object-cover" fetchpriority="high">
+      <figcaption class="border-t border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600">Classroom learning at Data Engineering Institute</figcaption>
+    </figure>`;
+  }
   return `<figure class="relative min-h-[380px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-xl glow-blue">
     <picture>
       <source srcset="${HERO.webp}" type="image/webp">
@@ -247,51 +244,6 @@ function mentors() {
   return `<section class="mt-10" id="mentors"><h2 class="font-heading text-2xl font-bold text-slate-900">Mentors from sister brand DevOps Institute</h2>
     <p class="mt-3 text-slate-700">Names, titles and LinkedIn URLs are the verified DevOps Institute profiles. Highlighted cards are the data-platform and AI practitioners. Roles are shown honestly and are not data engineering outcomes.</p>
     <ul class="mt-6 space-y-4">${cards}</ul></section>`;
-}
-
-function alumni() {
-  const videos = ALUMNI_REELS.map((reel) => `<figure class="alumni-video rounded-xl border border-slate-200 bg-white p-3">
-      <video controls preload="metadata" poster="${esc(reel.poster)}" class="aspect-[9/16] w-full rounded-lg bg-slate-900 object-cover" width="360" height="640"><source src="${esc(reel.src)}" type="video/mp4"></video>
-      <figcaption class="mt-3 space-y-1 text-sm">
-        <strong class="block text-slate-900">${esc(reel.title)}</strong>
-        <span class="block font-medium text-slate-700">${esc(reel.role)}</span>
-        <span class="sister-label mt-2 block rounded-lg bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-800">${esc(SISTER_LABEL)}</span>
-        ${reel.linkedin ? `<a class="font-semibold text-blue-700" href="${esc(reel.linkedin)}">LinkedIn</a>` : ""}
-        <a class="ml-2 font-semibold text-blue-700" href="${esc(reel.url)}">Video source</a>
-      </figcaption>
-    </figure>`).join("");
-  const cards = ALUMNI_STORIES.map((story) => `<article class="alumni-card rounded-xl border border-slate-200 bg-white p-4">
-      <img src="${esc(story.photo)}" width="96" height="96" alt="" class="h-16 w-16 rounded-full object-cover">
-      <h3 class="mt-3 font-heading text-lg font-bold text-slate-900">${esc(story.name)}</h3>
-      <p class="text-sm font-medium text-slate-700">${esc(story.role)} · ${esc(story.company)}</p>
-      <p class="sister-label mt-2 rounded-lg bg-blue-50 px-2 py-1 text-xs font-semibold text-blue-800">${esc(SISTER_LABEL)}</p>
-      <p class="mt-2 text-sm text-slate-600">Cloud, DevOps or SRE outcome from the sister brand, not a data engineering placement.</p>
-      <a class="mt-2 inline-flex text-sm font-semibold text-blue-700" href="${esc(story.linkedin)}">LinkedIn profile</a>
-    </article>`).join("");
-  return `<section class="mt-12" id="alumni">
-      <h2 class="font-heading text-2xl font-bold text-slate-900">${esc(SISTER_LABEL)}</h2>
-      <p class="mt-3 text-slate-700">These videos and cards keep the person's actual Cloud, DevOps or SRE role. They are not presented as Data Engineering Institute outcomes.</p>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${videos}</div>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</div>
-    </section>`;
-}
-
-function featuredAlumni() {
-  const cards = ALUMNI_STORIES.slice(0, 3).map((story) => `<article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <img src="${esc(story.photo)}" width="96" height="96" alt="" loading="lazy" class="h-16 w-16 rounded-full object-cover">
-      <h3 class="mt-3 font-heading text-lg font-bold text-slate-900">${esc(story.name)}</h3>
-      <p class="text-sm font-medium text-slate-700">${esc(story.role)} · ${esc(story.company)}</p>
-      <a class="mt-2 inline-flex text-sm font-semibold text-blue-700" href="${esc(story.linkedin)}">LinkedIn profile</a>
-    </article>`).join("");
-  return `<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8" id="placement-stories">
-      <h2 class="font-heading text-2xl font-bold text-slate-900">Placement success stories</h2>
-      <p class="mt-2 text-sm leading-relaxed text-slate-600">Verified DevOps Institute sister-brand outcomes in Cloud, DevOps and SRE roles. These are not Data Engineering Institute placements.</p>
-      <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}</div>
-      <details class="mt-5 rounded-xl border border-slate-200 bg-white px-4">
-        <summary class="cursor-pointer py-4 font-semibold text-slate-900">View all verified alumni stories and videos</summary>
-        <div class="pb-4">${alumni()}</div>
-      </details>
-    </section>`;
 }
 
 function cloudAIContext() {
@@ -346,13 +298,6 @@ function cohort() {
     ? table({ caption: "Upcoming / Inaugural Cohort Outcomes", headers: ["Name", "Role", "Note"], rows: rows.map((row) => [row.name, row.role, row.note || ""]) })
     : `<p class="mt-3 text-slate-700">The inaugural cohort does not have published outcome rows yet. This section stays empty until verified results are added.</p>`;
   return `<section class="mt-12" id="cohort"><h2 class="font-heading text-2xl font-bold text-slate-900">Upcoming / Inaugural Cohort Outcomes</h2>${body}</section>`;
-}
-
-function recognitions() {
-  const items = RECOGNITIONS.map(
-    ([caption, src, alt]) => `<figure class="rounded-xl border border-slate-200 bg-white p-4 text-center"><img src="${esc(src)}" alt="${esc(alt)}" width="120" height="64" class="mx-auto h-12 w-auto object-contain"><figcaption class="mt-2 text-xs font-semibold text-slate-700">${esc(caption)}</figcaption></figure>`,
-  ).join("");
-  return `<section class="mt-12"><h2 class="font-heading text-2xl font-bold text-slate-900">Verified affiliations</h2><p class="mt-3 text-slate-700">${esc(AFFILIATIONS)}.</p><div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">${items}</div></section>`;
 }
 
 function gallery() {
@@ -472,19 +417,32 @@ function floating(page) {
 
 function renderPage(page, pages) {
   const canonical = `${ORIGIN}${page.path === "/404" ? "/404" : page.path}`;
-  const needsAnswer = page.kind === "course" || page.kind === "locality" || page.kind === "guide";
+  const needsAnswer = page.isHomepage || page.kind === "course" || page.kind === "locality" || page.kind === "guide";
   const json = JSON.stringify(buildGraph(page)).replace(/</g, "\\u003c");
   const sections = (page.sections || [])
     .map((section) => {
       const steps = section.steps ? `<ol class="mt-4 list-decimal space-y-2 pl-5 text-slate-700">${section.steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol>` : "";
-      return `<section class="mt-10"><h2 class="font-heading text-2xl font-bold text-slate-900">${esc(section.h2)}</h2>${paragraphs(section.paragraphs)}${steps}${table(section.table)}</section>`;
+      const heading = `<h2 class="font-heading text-2xl font-bold text-slate-900">${esc(section.h2)}</h2>`;
+      if (!section.image) return `<section class="mt-10">${heading}${paragraphs(section.paragraphs)}${steps}${table(section.table)}</section>`;
+      const imageClass = section.image.fit === "contain" ? "max-h-80 w-full object-contain" : "aspect-video w-full object-cover";
+      const figure = `<figure class="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+        <img src="${esc(section.image.src)}" width="${esc(section.image.width)}" height="${esc(section.image.height)}" alt="${esc(section.image.alt)}" loading="lazy" decoding="async" class="${imageClass}">
+        <figcaption class="border-t border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600">${esc(section.image.caption)}</figcaption>
+      </figure>`;
+      return `<section class="mt-10">
+        <div class="grid items-center gap-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:grid-cols-12">
+          <div class="lg:col-span-7">${heading}${paragraphs(section.paragraphs)}${steps}</div>
+          <div class="lg:col-span-5">${figure}</div>
+        </div>
+        ${table(section.table)}
+      </section>`;
     })
     .join("");
   const cta = page.cta
     ? `<p class="mt-8"><a class="inline-flex rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800" href="${esc(page.cta.href)}">${esc(page.cta.label)}</a></p>`
     : "";
   const answer = needsAnswer
-    ? `<p data-direct-answer class="mt-4 max-w-3xl text-base leading-relaxed text-slate-800">${esc(page.answer)}</p><p class="updated mt-3 text-sm text-slate-500">Last updated: December 2026</p>`
+    ? `<p data-direct-answer class="mt-4 max-w-3xl text-base leading-relaxed text-slate-800">${esc(page.answer)}</p>${page.isHomepage ? "" : '<p class="updated mt-3 text-sm text-slate-500">Last updated: December 2026</p>'}`
     : "";
 
   return `<!DOCTYPE html>
@@ -509,9 +467,10 @@ function renderPage(page, pages) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/dei/site.css">
+<link rel="stylesheet" href="/assets/dei/social.css">
 <script type="application/ld+json">${json}</script>
 </head>
-<body class="bg-slate-50 pb-28 text-slate-900">
+<body class="bg-slate-50 pb-[118px] text-slate-900 sm:pb-[66px]">
 ${header(page)}
 <main id="content">
   <section class="hero-grid border-b border-slate-200">
@@ -521,25 +480,23 @@ ${header(page)}
       ${answer}
       <div class="mt-8 grid items-start gap-8 lg:grid-cols-12">
         <div class="lg:col-span-7">${checklist()}${ctaPair(page)}</div>
-        <div class="lg:col-span-5">${photo()}</div>
+        <div class="lg:col-span-5">${photo(page)}</div>
       </div>
       ${highlights()}
     </div>
   </section>
-  ${page.kind === "course" || page.kind === "locality" ? featuredAlumni() : ""}
+  ${renderSocialProofSections()}
   ${page.showCloudAIContext ? cloudAIContext() + programHighlights() : ""}
   <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
     ${page.mentors === false ? "" : mentors()}
-    <section class="mt-10">${paragraphs(page.intro)}</section>
+    ${page.intro && page.intro.length ? `<section class="mt-10">${paragraphs(page.intro)}</section>` : ""}
     ${sections}
     ${cta}
-    ${recognitions()}
-    ${page.path === "/placements" && page.showAlumni ? alumni() : ""}
     ${page.showCohort ? cohort() : ""}
     ${faqs(page)}
-    ${gallery()}
-    ${keyFacts()}
-    ${mapBlock()}
+    ${page.showGallery === false ? "" : gallery()}
+    ${page.showKeyFacts === false ? "" : keyFacts()}
+    ${page.showMap === false ? "" : mapBlock()}
   </div>
 </main>
 ${footer(pages)}
@@ -552,4 +509,122 @@ ${dialog(page)}
 `;
 }
 
-module.exports = { renderPage };
+const HOME_PAGE = {
+path: "/",
+kind: "home",
+isHomepage: true,
+title: "Data Engineering Institute | Data Engineering & Agentic AI",
+description: "Weekend classroom training in data engineering and agentic AI at the Thane West campus.",
+h1: "Data Engineering Institute",
+answer: "Data Engineering Institute offers a six-month weekend classroom programme in Thane West covering cloud data engineering and agentic AI. The published course includes more than 30 live sessions, 10 projects plus a capstone, and the IIT Patna Vishlesan iHub certificate on completion.",
+leadTopic: "the Data Engineering and Agentic AI programme",
+track: "Cloud Data Engineering & Agentic AI",
+intro: [
+  "The programme develops practical skills in SQL, Python, data modelling, cloud platforms, data pipelines, and agentic AI workflows through onsite weekend classes and hands-on projects.",
+],
+sections: [
+  {
+    h2: "Why Data Engineering & Agentic AI",
+    paragraphs: [
+      "AI applications depend on reliable, well-governed data. This programme pairs the foundations for building and operating data pipelines with practical work on cloud data platforms and agentic AI workflows.",
+    ],
+  },
+  {
+    h2: "Data Engineering & Agentic AI curriculum",
+    paragraphs: [
+      "The published curriculum moves from data foundations through cloud platforms, analytics, governance, and agentic AI, ending with an applied capstone.",
+    ],
+    image: {
+      src: "/assets/iit-ihub.org/wp-content/uploads/2026/04/IMG20250628123012-scaled.jpg",
+      width: 1600,
+      height: 900,
+      alt: "Learners working together at laptops during a classroom lab.",
+      caption: "Hands-on classroom learning at Data Engineering Institute",
+      fit: "cover",
+    },
+    table: {
+      caption: "Published programme curriculum",
+      headers: ["Module", "Focus"],
+      rows: [
+        ["1. Data Engineering Foundations", "Python, SQL, data modelling, and batch and streaming pipelines"],
+        ["2. Python, SQL & Data Modelling", "Ingestion, advanced SQL, dimensional models, and reusable transformations"],
+        ["3. Data Ingestion & Batch Pipelines", "APIs and files, ETL/ELT, Airflow, incremental loads, and error handling"],
+        ["4. Warehousing & Lakehouse Architecture", "Data warehouses and lakes, partitioning, storage formats, and analytics models"],
+        ["5. Data Transformation & Quality", "Cleaning, validation, quality checks, and reliable dataset versioning"],
+        ["6. Cloud Data Platforms & Storage", "AWS, Azure, GCP, secure access, and scalable analytics compute"],
+        ["7. Analytics Engineering & BI", "Semantic layers, metrics, dashboards, and communicating insights"],
+        ["8. Streaming & Event Processing", "Real-time ingestion, event schemas, delivery semantics, and near-real-time analytics"],
+        ["9. Data Governance & Security", "Ownership, cataloguing, lineage, privacy, access control, and compliance"],
+        ["10. Agentic AI Foundations", "Tool-using agents, retrieval-augmented generation, evaluation, and guardrails"],
+        ["11. Orchestration & Workflow Automation", "Retries, dependencies, backfills, recurring workflows, and alerts"],
+        ["12. ML & AI Data Pipelines", "Feature datasets, embeddings, vector search, LLM data preparation, and freshness"],
+        ["13. Production Monitoring & Reliability", "Service metrics, logs, alerts, incident response, and cost optimization"],
+        ["14. Data Platform Security & Resilience", "Identity, encryption, recovery, resilience, responsible AI, and compliance"],
+        ["15. Applied Data Engineering & Agentic AI Capstone", "An end-to-end data platform with an agentic workflow over trusted data"],
+      ],
+    },
+  },
+  {
+    h2: "How the programme is taught",
+    paragraphs: [
+      "Classes meet onsite at the Thane West campus on weekends. Learners work through instructor-led sessions, applied projects, and a capstone rather than relying on recorded lessons alone.",
+    ],
+    image: {
+      src: "/assets/iit-ihub.org/wp-content/uploads/2026/04/IMG20250628120612-scaled.jpg",
+      width: 1440,
+      height: 2560,
+      alt: "An instructor supporting learners during a classroom lab.",
+      caption: "Weekend classroom practice",
+      fit: "contain",
+    },
+    table: {
+      caption: "Programme format and support",
+      headers: ["Area", "Published detail"],
+      rows: [
+        ["Duration", "Six months, weekend classroom programme"],
+        ["Live learning", "30+ instructor-led sessions"],
+        ["Applied work", "10+ projects and one capstone"],
+        ["Credential", "IIT Patna Vishlesan iHub certificate on completion"],
+        ["Career readiness", "Dedicated placement support and interview-process assistance"],
+      ],
+    },
+  },
+  {
+    h2: "Who is this programme for?",
+    paragraphs: [
+      "The weekend classroom is for graduates and working professionals who can attend at Thane West. A comfortable foundation with computers is required; coding experience helps, but a prior data engineering job is not required.",
+    ],
+  },
+  {
+    h2: "Your learning journey",
+    paragraphs: [
+      "Progress from core data skills to a portfolio-ready capstone, with career-readiness support alongside the technical work.",
+    ],
+    steps: [
+      "Build foundations in SQL, Python, data modelling, and data quality.",
+      "Practise ingestion, transformation, cloud storage, and pipeline orchestration.",
+      "Apply agentic AI concepts with retrieval, evaluation, and guardrails over trusted data.",
+      "Complete an end-to-end capstone and prepare with resume and interview support.",
+    ],
+  },
+  {
+    h2: "Career readiness support",
+    paragraphs: [
+      `Career readiness includes resume review and mock interviews. ${DISCLAIMER}`,
+    ],
+  },
+],
+mentors: false,
+showCohort: false,
+showGallery: false,
+showKeyFacts: false,
+showMap: false,
+};
+
+function renderHomePage(pages) {
+const coursePage = pages.find((page) => page.path === "/data-engineering-agentic-ai");
+if (!coursePage) throw new Error("The shared course page is required to render the homepage FAQs");
+return renderPage({ ...HOME_PAGE, faqs: coursePage.faqs }, pages);
+}
+
+module.exports = { renderPage, renderHomePage };

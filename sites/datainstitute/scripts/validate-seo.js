@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const { pages, notFound } = require("../src/content");
 const { MENTORS } = require("../src/mentors");
-const { ALUMNI_REELS, ALUMNI_STORIES } = require("../src/alumni");
+const { DEI_HIRING_PARTNERS } = require("../src/alumni");
 const {
   ORIGIN,
   ADDRESS,
@@ -10,7 +10,6 @@ const {
   PARENT_NAME,
   GBP_URL,
   SISTER_URL,
-  SISTER_LABEL,
   CREDENTIAL,
   INDEXNOW_KEY,
   leadMessage,
@@ -121,22 +120,93 @@ async function compareLive(failures, lines) {
   }
 }
 
+function checkSocialProof(html, pagePath, failures) {
+  const hero = html.match(/<section class="hero-grid\b[\s\S]*?<\/section>/);
+  const socialMarker = html.indexOf('id="dei-partnership-certification"');
+  const socialStart = socialMarker < 0 ? -1 : html.lastIndexOf("<section", socialMarker);
+  const contentStart = html.indexOf('<div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">');
+  if (!hero || socialStart < hero.index + hero[0].length || contentStart < 0 || socialStart > contentStart) {
+    failures.push(`${pagePath} affiliations and hiring partners must appear after the hero and above page content`);
+  }
+  if (/\b22\s+(?:Google\s+)?reviews\b|\bfrom\s+22\b/i.test(html)) {
+    failures.push(`${pagePath} still mentions the removed Google review count`);
+  }
+  const sections = ["dei-partnership-certification"];
+  const sectionHtml = [];
+  for (const section of sections) {
+    const match = html.match(new RegExp(`<section[^>]*data-testid="${section}"[\\s\\S]*?<\\/section>`));
+    if (!match) failures.push(`${pagePath} missing ${section}`);
+    else sectionHtml.push(match[0]);
+  }
+  for (const [partner] of DEI_HIRING_PARTNERS) {
+    if (!html.includes(partner)) failures.push(`${pagePath} missing DEI hiring partner ${partner}`);
+  }
+  if (!html.includes("dei-partner-marquee-track")) failures.push(`${pagePath} missing the hiring-partner marquee`);
+  if (!html.includes("4.8 stars")) failures.push(`${pagePath} missing DEI's 4.8-star Google rating`);
+  if (!html.includes(GBP_URL.replace(/&/g, "&amp;"))) failures.push(`${pagePath} missing the DEI Google listing link`);
+  for (const section of ["dei-learner-stories", "dei-success-stories", "dei-verified-outcomes"]) {
+    if (html.includes(`data-testid="${section}"`)) {
+      failures.push(`${pagePath} still contains removed social-proof section ${section}`);
+    }
+  }
+  if (/Hear From\s*Our Alumni|Our Success Stories|DEI Google Reviews &amp; Outcomes/i.test(visible(html))) {
+    failures.push(`${pagePath} still contains a removed alumni or review section`);
+  }
+  if (/DevOps Institute|sister brand|dei-sister/i.test(sectionHtml.join(" "))) {
+    failures.push(`${pagePath} DEI social proof contains sister-brand content`);
+  }
+}
+
 function checkHome(dir, failures, lines) {
   const html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
   if (!html.includes("<title>Data Engineering Institute |")) failures.push("root title is not the DEI homepage");
+  for (const id of ["flc", "curriculum", "careerPath"]) {
+    if (html.includes(`id="${id}"`)) failures.push(`root still contains removed social-proof section ${id}`);
+  }
   if (!html.includes(`rel="canonical" href="${ORIGIN}/"`)) failures.push("root canonical is not the DEI homepage");
   if (!/<h1\b[^>]*>Data Engineering Institute<\/h1>/i.test(html)) failures.push("root h1 is not Data Engineering Institute");
   if (/Choose Your Learning Path/i.test(html)) failures.push("root still contains the programme chooser");
-  if (!html.includes('href="/assets/dei/home.css"')) failures.push("root missing DEI homepage stylesheet");
+  if (!html.includes('href="/assets/dei/site.css"')) failures.push("root missing the shared DEI stylesheet");
+  if (!html.includes('href="/assets/dei/social.css"')) failures.push("root missing shared social proof stylesheet");
+  if (!html.includes("hero-grid")) failures.push("root is not using the shared course-page hero layout");
+  if (html.includes("dei-home-modern-hero") || html.includes('href="/assets/dei/home.css"')) {
+    failures.push("root still uses the abandoned custom homepage layout");
+  }
+  if ((html.match(/<form\b/gi) || []).length !== 1) failures.push("root does not have exactly one shared lead form");
+  if (!html.includes('href="/data-engineering-agentic-ai"')) failures.push("root missing the shared course navigation");
   if (html.includes("Cloud-Native AI Is Now the Default")) failures.push("root still contains the unwanted AI carousel");
   if (html.includes("Read on LinkedIn")) failures.push("root still contains the broken alumni carousel");
+  for (const section of [
+    "Data Engineering &amp; Agentic AI curriculum",
+    "How the programme is taught",
+    "Who is this programme for?",
+    "Your learning journey",
+    "Career readiness support",
+  ]) {
+    if (!html.includes(section)) failures.push(`root missing restored homepage content: ${section}`);
+  }
+  const socialProofPosition = html.indexOf('id="dei-partnership-certification"');
+  const curriculumPosition = html.indexOf("Data Engineering &amp; Agentic AI curriculum");
+  if (socialProofPosition < 0 || curriculumPosition < 0 || socialProofPosition > curriculumPosition) {
+    failures.push("root affiliations and hiring partners must appear above homepage content");
+  }
+  for (const image of [
+    "IMG20250628123012-scaled.jpg",
+    "IMG20250628120612-scaled.jpg",
+  ]) {
+    if (!html.includes(image)) failures.push(`root missing DEI classroom image ${image}`);
+  }
+  if (!html.includes("No cohort-level placement or salary outcome figures are included on this page")) {
+    failures.push("root does not make the lack of cohort outcome figures clear");
+  }
+  const socialCss = fs.readFileSync(path.join(dir, "assets/dei/social.css"), "utf8");
+  if (!socialCss.includes("dei-partner-scroll") || !socialCss.includes("prefers-reduced-motion:reduce")) {
+    failures.push("hiring-partner marquee is missing its motion and reduced-motion styles");
+  }
   if (BANNED.test(visible(html))) failures.push("root visible copy contains a banned claim or legacy contact detail");
   if (html.includes("https://iit-ihub.org/data-engineering/")) failures.push("root contains the old canonical URL");
-  const homeCss = fs.readFileSync(path.join(dir, "assets/dei/home.css"), "utf8");
-  if (!homeCss.includes("#page .elementor-element-579316d .elementor-heading-title")) {
-    failures.push("homepage hero heading contrast override is missing");
-  }
-  lines.push("PASS root is the Data Engineering Institute homepage");
+  checkSocialProof(html, "/", failures);
+  lines.push("PASS root uses the shared Data Engineering Institute page layout");
 }
 
 function checkConfig(failures, lines) {
@@ -281,18 +351,7 @@ function checkPage(dir, page, failures) {
     if (!/<table\b/i.test(html)) failures.push(`${page.path} missing a table`);
     if (!html.includes("Last updated: December 2026")) failures.push(`${page.path} missing last updated line`);
   }
-  if (page.showAlumni) {
-    const cards = html.split(/class="alumni-card[\s"]/).slice(1);
-    const videos = html.split(/class="alumni-video[\s"]/).slice(1);
-    if (cards.length !== ALUMNI_STORIES.length) failures.push(`${page.path} has ${cards.length} alumni cards`);
-    if (videos.length !== ALUMNI_REELS.length) failures.push(`${page.path} has ${videos.length} alumni videos`);
-    for (const chunk of [...cards, ...videos]) {
-      if (!decode(chunk).includes(SISTER_LABEL)) failures.push(`${page.path} alumni block missing sister-brand label`);
-    }
-    for (const story of ALUMNI_STORIES) {
-      if (!html.includes(story.role) || !html.includes(story.name)) failures.push(`${page.path} missing alumni ${story.name}`);
-    }
-  }
+  checkSocialProof(html, page.path, failures);
   checkSchema(page, html, failures);
   if (words(visible(html)) < 120) failures.push(`${page.path} body is thin`);
 }
@@ -308,19 +367,10 @@ function checkCloud(dir, failures) {
 
 function checkPeople(failures) {
   const mentorSrc = fs.readFileSync(path.resolve(__dirname, "../../../frontend/src/data/mentors.js"), "utf8");
-  const siteSrc = fs.readFileSync(path.resolve(__dirname, "../../../frontend/src/data/site.js"), "utf8");
   for (const mentor of MENTORS) {
     if (!mentorSrc.includes(mentor.name) || !mentorSrc.includes(mentor.linkedin) || !mentorSrc.includes(mentor.jobTitle)) {
       failures.push(`mentor drifted from DevOps source: ${mentor.name}`);
     }
-  }
-  for (const story of ALUMNI_STORIES) {
-    if (!siteSrc.includes(story.name) || !siteSrc.includes(story.linkedin) || !siteSrc.includes(`role: "${story.role}"`)) {
-      failures.push(`alumni story drifted: ${story.name}`);
-    }
-  }
-  for (const reel of ALUMNI_REELS) {
-    if (!siteSrc.includes(reel.title) || !siteSrc.includes(`role: "${reel.role}"`)) failures.push(`alumni video drifted: ${reel.title}`);
   }
 }
 

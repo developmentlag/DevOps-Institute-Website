@@ -1,0 +1,55 @@
+@tailwind utilities;
+
+#dei-partnership-certification {
+  scroll-margin-top: 7rem;
+}
+
+.dei-partner-marquee {
+  overflow: hidden;
+}
+
+.dei-partner-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: dei-partner-scroll 50s linear infinite;
+}
+
+.dei-partner-marquee:hover .dei-partner-marquee-track {
+  animation-play-state: paused;
+}
+
+.dei-partner-marquee-group {
+  display: flex;
+  flex: none;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+@keyframes dei-partner-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dei-partner-marquee {
+    overflow: visible;
+  }
+
+  .dei-partner-marquee-track {
+    width: 100%;
+    flex-wrap: wrap;
+    animation: none;
+  }
+
+  .dei-partner-marquee-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .dei-partner-marquee-copy {
+    display: none;
+  }
+}

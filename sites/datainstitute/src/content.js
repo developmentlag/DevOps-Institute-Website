@@ -684,7 +684,7 @@ const pages = [
     showCohort: false,
     intro: [
       `Visit or call the campus at ${ADDRESS}. The only phone on this site is ${PHONE_DISPLAY}. WhatsApp uses the same number. Hours are Monday to Friday 10:30-19:30, Saturday 10:30-17:30, and Sunday is closed.`,
-      "The map at the end of this page is the Google listing for cid 11449670655661196516. The rating shown beside it is 4.8 from 22 Google reviews.",
+      "The map at the end of this page is the Google listing for cid 11449670655661196516. The listed rating is 4.8 stars.",
     ],
     sections: [
       {

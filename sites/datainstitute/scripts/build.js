@@ -8,8 +8,8 @@ const PUBLIC = path.join(ROOT, "public");
 const LEGACY_HOME = path.join(ROOT, "legacy/dei-home");
 const FRONTEND_PUBLIC = path.resolve(ROOT, "../../frontend/public");
 const { pages, notFound } = require("../src/content");
-const { renderPage } = require("../src/render");
-const { ORIGIN, INDEXNOW_KEY, ADDRESS, PHONE_DISPLAY, PHONE_BAR, PHONE_TEL, WHATSAPP_NUMBER, AFFILIATIONS, CREDENTIAL, PARENT_NAME, PLACEMENT, DISCLAIMER } = require("../src/site");
+const { renderPage, renderHomePage } = require("../src/render");
+const { ORIGIN, INDEXNOW_KEY, ADDRESS, PHONE_DISPLAY, AFFILIATIONS, CREDENTIAL, PARENT_NAME, PLACEMENT, DISCLAIMER } = require("../src/site");
 
 function copyDir(from, to) {
   fs.cpSync(from, to, { recursive: true });
@@ -53,94 +53,6 @@ function cleanCloud(html) {
       '<link rel="canonical" href="https://www.devopsinstitute.co.in/"><meta name="robots" content="noindex, follow"></head>',
     );
   }
-  return html;
-}
-
-function removeElementById(html, id) {
-  return removeElementByAttribute(html, "id", id);
-}
-
-function removeElementByAttribute(html, attribute, value) {
-  const opening = new RegExp(`<([a-z][\\w:-]*)\\b(?=[^>]*\\b${attribute}=["']${value}["'])[^>]*>`, "i");
-  const match = opening.exec(html);
-  if (!match) throw new Error(`Homepage element ${attribute}="${value}" was not found`);
-  const tagName = match[1].toLowerCase();
-  const tags = /<\/?([a-z][\w:-]*)\b[^>]*>/gi;
-  const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
-  tags.lastIndex = match.index;
-  let depth = 0;
-  let end = -1;
-  let tag;
-  while ((tag = tags.exec(html))) {
-    if (tag[1].toLowerCase() !== tagName) continue;
-    if (tag[0].startsWith("</")) depth -= 1;
-    else if (!voidTags.has(tagName) && !tag[0].endsWith("/>")) depth += 1;
-    if (depth === 0) {
-      end = tags.lastIndex;
-      break;
-    }
-  }
-  if (end < 0) throw new Error(`Homepage element ${attribute}="${value}" is not balanced`);
-  return html.slice(0, match.index) + html.slice(end);
-}
-
-function buildHome() {
-  let html = fs.readFileSync(path.join(LEGACY_HOME, "index.html"), "utf8");
-  html = removeElementById(html, "problem");
-  html = removeElementById(html, "jobExperience");
-  html = removeElementByAttribute(html, "data-id", "0190bec");
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>Data Engineering Institute | Data Engineering &amp; Agentic AI</title>");
-  html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i, `<link rel="canonical" href="${ORIGIN}/">`);
-  html = html.replace(
-    "</head>",
-    `<meta name="description" content="Data Engineering Institute offers classroom training in data engineering and agentic AI in Thane West."><meta property="og:title" content="Data Engineering Institute"><meta property="og:url" content="${ORIGIN}/"><link rel="stylesheet" href="/assets/dei/home.css"></head>`,
-  );
-  html = html.replace(
-    /<h1\b([^>]*)>[\s\S]*?<\/h1>/i,
-    '<h1$1>Data Engineering Institute</h1>',
-  );
-  html = html.replace(
-    /<body\b([^>]*)>/i,
-    `<body$1><header class="dei-home-header"><a class="dei-home-brand" href="/">Data Engineering Institute</a><nav aria-label="Main navigation"><a href="/data-engineering-agentic-ai">Courses</a><a href="/placements">Placements</a><a href="/about">About</a><a href="/contact">Contact</a></nav><a class="dei-home-cta" href="/contact">Talk to an advisor</a></header>`,
-  );
-  html = html.replace(/tel:084510\s*86339/gi, PHONE_TEL);
-  html = html.replace(/tel:084510%2086339/gi, PHONE_TEL);
-  html = html.replace(/084510\s*86339/g, PHONE_BAR);
-  html = html.replace(/918451086339|8451086339/g, WHATSAPP_NUMBER);
-  html = html.replace(/#00b734/gi, "#1d4ed8");
-  html = html.replace(/Futurense Leadership Council/gi, "Data Engineering Institute");
-  html = html.replace(/Futurense/gi, "Data Engineering Institute");
-  html = html.replace(/<p\b[^>]*>(?:(?!<\/p>)[\s\S])*?₹(?:(?!<\/p>)[\s\S])*?<\/p>/gi, "");
-  html = html.replace(/<h4\b([^>]*)>Before:\s*₹[^<]*<\/h4>/gi, '<h4$1>Previous role</h4>');
-  html = html.replace(/<h4\b([^>]*)>Now:\s*₹[^<]*<\/h4>/gi, '<h4$1>Current role</h4>');
-  html = html.replace(/delivery guarantees/gi, "delivery semantics");
-  html = html.replace(/<form\b([^>]*\bclass=["'][^"']*wpcf7-form[^"']*["'][^>]*)>/gi, (_, attrs) =>
-    `<form${attrs.replace(/\s+action=["'][^"']*["']/i, ' action="#contactFormContainer"').replace(/\s+novalidate(?:=["'][^"']*["'])?/i, "")}>`,
-  );
-  html = html.replace(/aria-required="true"/g, 'aria-required="true" required');
-  html = html.replace(
-    "</body>",
-    `<script>
-document.querySelectorAll(".wpcf7-form").forEach((form) => {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    const name = form.querySelector('input[type="text"]');
-    const email = form.querySelector('input[type="email"]');
-    const phone = form.querySelector('input[type="tel"]');
-    const qualification = form.querySelector("select");
-    const message = [
-      "Data Engineering Institute enquiry",
-      "Name: " + (name ? name.value : ""),
-      "Email: " + (email ? email.value : ""),
-      "Phone: " + (phone ? phone.value : ""),
-      "Qualification: " + (qualification ? qualification.value : ""),
-    ].join("\\n");
-    window.open("https://wa.me/${WHATSAPP_NUMBER}?text=" + encodeURIComponent(message), "_blank", "noopener");
-  });
-});
-</script></body>`,
-  );
   return html;
 }
 
@@ -198,8 +110,6 @@ function build() {
   copyDir(PUBLIC, DIST);
   copyDir(path.join(LEGACY_HOME, "assets"), path.join(DIST, "assets"));
   fs.mkdirSync(path.join(DIST, "assets/dei"), { recursive: true });
-  fs.copyFileSync(path.join(LEGACY_HOME, "home.css"), path.join(DIST, "assets/dei/home.css"));
-  fs.writeFileSync(path.join(DIST, "index.html"), buildHome());
   const tailwindCandidates = [
     path.join(ROOT, "node_modules/.bin/tailwindcss"),
     path.resolve(ROOT, "../../frontend/node_modules/.bin/tailwindcss"),
@@ -213,11 +123,17 @@ function build() {
     ["-c", path.join(ROOT, "tailwind.config.js"), "-i", path.join(ROOT, "src/tokens.css"), "-o", path.join(DIST, "assets/dei/site.css"), "--minify"],
     { cwd: ROOT, stdio: "inherit" },
   );
+  execFileSync(
+    tailwind,
+    ["-c", path.join(ROOT, "tailwind.config.js"), "-i", path.join(ROOT, "src/social.css"), "-o", path.join(DIST, "assets/dei/social.css"), "--minify"],
+    { cwd: ROOT, stdio: "inherit" },
+  );
   fs.copyFileSync(path.join(ROOT, "src/lead.js"), path.join(DIST, "assets/dei/lead.js"));
   for (const folder of ["campus", "images", "videos", "mentors"]) {
     copyDir(path.join(FRONTEND_PUBLIC, folder), path.join(DIST, folder));
   }
   const all = [...pages, notFound];
+  fs.writeFileSync(path.join(DIST, "index.html"), renderHomePage(pages));
   for (const page of all) writePage(page, pages);
   writeCrawl(pages);
   const cloud = cleanCloud(fs.readFileSync(path.join(ROOT, "legacy/cloud-devops.html"), "utf8"));
