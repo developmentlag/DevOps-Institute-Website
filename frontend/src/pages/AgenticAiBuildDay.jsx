@@ -94,6 +94,14 @@ function BookLink({ children, testId, className = "btn" }) {
   );
 }
 
+function SectionCta({ testId }) {
+  return (
+    <div className="section-cta">
+      <BookLink testId={testId}>Book My Seat — ₹499</BookLink>
+    </div>
+  );
+}
+
 function RegistrationForm({ segment }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -262,8 +270,10 @@ export default function AgenticAiBuildDay() {
       window.fbq("init", id);
       window.fbq("trackSingle", id, "PageView");
     }
-    const limit = BUILD_DAY_CONFIG.showStickyBarAfterPx || 700;
-    const onScroll = () => setShowBar(window.scrollY > limit);
+    const onScroll = () => {
+      const hero = document.getElementById("hero");
+      setShowBar(hero ? hero.getBoundingClientRect().bottom < 1 : window.scrollY > 700);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -353,17 +363,22 @@ export default function AgenticAiBuildDay() {
             <span>DIM Build Club</span>
           </span>
         </a>
-        <div className="brand-call">
-          <a href={BUILD_DAY_PHONE_TEL} data-testid="build-day-header-call">
-            Call {BUILD_DAY_PHONE_DISPLAY}
-          </a>
-          <a href={BUILD_DAY_WHATSAPP_INTRO} target="_blank" rel="noopener noreferrer">
-            WhatsApp
-          </a>
+        <div className="brand-actions">
+          <div className="brand-call">
+            <a href={BUILD_DAY_PHONE_TEL} data-testid="build-day-header-call">
+              Call {BUILD_DAY_PHONE_DISPLAY}
+            </a>
+            <a href={BUILD_DAY_WHATSAPP_INTRO} target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
+          </div>
+          <BookLink testId="build-day-header-book" className="btn btn-header">
+            Book My Seat — ₹499
+          </BookLink>
         </div>
       </div>
 
-      <section className="hero">
+      <section className="hero" id="hero">
         <div className="hero-text">
           <div className="eyebrow">
             <i />
@@ -411,6 +426,7 @@ export default function AgenticAiBuildDay() {
               <p>Running on your machine, yours to keep. Lunch is on us.</p>
             </div>
           </div>
+          <SectionCta testId="build-day-after-steps" />
         </div>
       </section>
 
@@ -476,6 +492,7 @@ export default function AgenticAiBuildDay() {
               </div>
             </div>
           </div>
+          <SectionCta testId="build-day-after-webinar" />
         </div>
       </section>
 
@@ -517,6 +534,7 @@ export default function AgenticAiBuildDay() {
           <p className="keepup">
             <strong>No prior AI experience needed.</strong> If you've written any script or query in any language, you'll keep up.
           </p>
+          <SectionCta testId="build-day-after-missions" />
         </div>
       </section>
 
@@ -551,6 +569,7 @@ export default function AgenticAiBuildDay() {
               </ul>
             </div>
           </div>
+          <SectionCta testId="build-day-after-fit" />
         </div>
       </section>
 
@@ -559,6 +578,7 @@ export default function AgenticAiBuildDay() {
           <p className="label">What happens if you wait</p>
           <p className="wait">AI won't replace testers, support engineers or developers. People who use AI will replace people who don't.</p>
           <p className="wait-sub">You've already seen it in the job listings. The question is which side you're on by your next appraisal.</p>
+          <SectionCta testId="build-day-after-wait" />
         </div>
       </section>
 
@@ -579,6 +599,7 @@ export default function AgenticAiBuildDay() {
               </div>
             ))}
           </div>
+          <SectionCta testId="build-day-after-agenda" />
         </div>
       </section>
 
@@ -623,6 +644,7 @@ export default function AgenticAiBuildDay() {
           <p className="note">
             <strong>About the 1:30 slot:</strong> we'll spend 20 minutes on what a career in AI engineering looks like and our full program. If it's not for you, no problem. You still leave with a working agent, everything you built, and a full stomach.
           </p>
+          <SectionCta testId="build-day-after-trainer" />
         </div>
       </section>
 
@@ -639,6 +661,9 @@ export default function AgenticAiBuildDay() {
             <h2>If you don't leave with a working agent, we refund your ₹499 before you walk out.</h2>
             <p className="plain">No forms. No questions.</p>
           </div>
+        </div>
+        <div className="wrap">
+          <SectionCta testId="build-day-after-promise" />
         </div>
       </section>
 
@@ -676,6 +701,7 @@ export default function AgenticAiBuildDay() {
               </div>
             ))}
           </div>
+          <SectionCta testId="build-day-after-stories" />
         </div>
       </section>
 
@@ -702,6 +728,7 @@ export default function AgenticAiBuildDay() {
               </p>
             </details>
           ))}
+          <SectionCta testId="build-day-after-faq" />
         </div>
       </section>
 
@@ -745,8 +772,8 @@ export default function AgenticAiBuildDay() {
 
       <div className={showBar ? "mbar show" : "mbar"}>
         <span>{BUILD_DAY_DATE} · Thane · ₹499</span>
-        <BookLink testId="build-day-sticky-book" className="">
-          Book My Seat
+        <BookLink testId="build-day-sticky-book" className="btn">
+          Book My Seat — ₹499
         </BookLink>
       </div>
     </div>
