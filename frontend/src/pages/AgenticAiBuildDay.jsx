@@ -27,29 +27,24 @@ import {
   BUILD_DAY_WHATSAPP_LABEL,
   FOR_YOU,
   GALLERY_PHOTOS,
+  HERO_EYEBROW,
   HERO_PHOTO,
+  HERO_SUB,
   MENTOR_STRIP,
+  MISSIONS,
+  PIXEL_CATEGORY_BEFORE_FORM,
   ROLE_OPTIONS,
-  SEGMENTS,
   TRAINER,
   TRAINER_HELPING_PHOTO,
   BUILD_DAY_WHATSAPP_INTRO,
   buildDayWhatsAppUrl,
   isPaymentCheckout,
-  orderedMissions,
-  roleFromSegment,
   roleLabel,
-  segmentFromSearch,
 } from "@/data/buildDay";
 import "./AgenticAiBuildDay.css";
 
-function segmentNow() {
-  if (typeof window === "undefined") return "general";
-  return segmentFromSearch(window.location.search);
-}
-
-function pixelParams(segment) {
-  return { value: 499, currency: "INR", content_category: segment };
+function pixelParams(category) {
+  return { value: 499, currency: "INR", content_category: category };
 }
 
 function trackPixel(eventName, params) {
@@ -83,7 +78,7 @@ function BookLink({ children, testId, className = "btn" }) {
       href={href}
       data-testid={testId}
       onClick={(event) => {
-        trackPixel("InitiateCheckout", pixelParams(segmentNow()));
+        trackPixel("InitiateCheckout", pixelParams(PIXEL_CATEGORY_BEFORE_FORM));
         if (payment) return;
         event.preventDefault();
         document.getElementById("book")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -94,17 +89,13 @@ function BookLink({ children, testId, className = "btn" }) {
   );
 }
 
-function RegistrationForm({ segment }) {
+function RegistrationForm() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState("");
   const [error, setError] = useState("");
   const [done, setDone] = useState(null);
   const sent = useRef(false);
-
-  useEffect(() => {
-    setRole(roleFromSegment(segment));
-  }, [segment]);
 
   const submit = (event) => {
     event.preventDefault();
@@ -129,8 +120,7 @@ function RegistrationForm({ segment }) {
     setError("");
     const pageUrl = window.location.href;
     const waUrl = buildDayWhatsAppUrl({ name: nameTrimmed, phone: phoneTrimmed, role, pageUrl });
-    const currentSegment = segmentNow();
-    trackPixel("Purchase", pixelParams(currentSegment));
+    trackPixel("Purchase", pixelParams(role));
     const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
     setDone({ waUrl, name: nameTrimmed, opened: Boolean(opened) });
     const message = [BUILD_DAY_WHATSAPP_LABEL, `Role: ${roleLabel(role)}`, `Page: ${pageUrl}`].join("\n");
@@ -246,17 +236,13 @@ function AlumniVideos() {
 }
 
 export default function AgenticAiBuildDay() {
-  const [segment, setSegment] = useState("general");
   const [showBar, setShowBar] = useState(false);
   const payment = isPaymentCheckout();
-  const copy = SEGMENTS[segment] || SEGMENTS.general;
-  const missions = orderedMissions(segment);
   const origin = getSiteOrigin();
   const pageUrl = `${origin}${BUILD_DAY_PATH}`;
 
   useEffect(() => {
     window.BUILD_DAY_CONFIG = BUILD_DAY_CONFIG;
-    setSegment(segmentNow());
     const id = BUILD_DAY_CONFIG.metaPixelId;
     if (id && typeof window.fbq === "function" && window.__doiPowaiMetaPixel !== id) {
       window.fbq("init", id);
@@ -367,12 +353,12 @@ export default function AgenticAiBuildDay() {
         <div className="hero-text">
           <div className="eyebrow">
             <i />
-            <span>{copy.eyebrow}</span>
+            <span>{HERO_EYEBROW}</span>
           </div>
           <h1>
             Stop being the person AI replaces. <em>Be the person who builds it.</em>
           </h1>
-          <p className="sub">{copy.sub}</p>
+          <p className="sub">{HERO_SUB}</p>
           <BookLink testId="build-day-book">Book My Seat — ₹499</BookLink>
           <div className="trust">
             <span>
@@ -449,8 +435,8 @@ export default function AgenticAiBuildDay() {
                   <Check />
                 </div>
                 <div>
-                  <h3>One room, three roles.</h3>
-                  <p>Testers, support engineers and developers building side by side, the way real AI teams work.</p>
+                  <h3>One room, every IT background.</h3>
+                  <p>IT professionals across testing, support, development, ops and more, building side by side.</p>
                 </div>
               </div>
               <div className="point">
@@ -496,11 +482,10 @@ export default function AgenticAiBuildDay() {
           </div>
           <p className="pick">SECOND HALF · PICK YOUR MISSION</p>
           <div className="row">
-            {missions.map((mission) => (
-              <article key={mission.id} className={segment === mission.id ? "mission hi" : "mission"}>
+            {MISSIONS.map((mission) => (
+              <article key={mission.id} className="mission">
                 <div className="top">
                   <span className="role">{mission.role}</span>
-                  <span className="badge">Your mission</span>
                 </div>
                 <h3>{mission.title}</h3>
                 <ul className="ticks">
@@ -529,7 +514,7 @@ export default function AgenticAiBuildDay() {
             <div className="fit">
               <h3>This is for you if</h3>
               <ul className="ticks">
-                {FOR_YOU[segment].map((item) => (
+                {FOR_YOU.map((item) => (
                   <li key={item}>
                     <Check />
                     {item}
@@ -557,7 +542,7 @@ export default function AgenticAiBuildDay() {
       <section className="section dark">
         <div className="wrap-narrow">
           <p className="label">What happens if you wait</p>
-          <p className="wait">AI won't replace testers, support engineers or developers. People who use AI will replace people who don't.</p>
+          <p className="wait">AI won't replace IT professionals. People who use AI will replace people who don't.</p>
           <p className="wait-sub">You've already seen it in the job listings. The question is which side you're on by your next appraisal.</p>
         </div>
       </section>
@@ -708,7 +693,7 @@ export default function AgenticAiBuildDay() {
       <section className="final dark" id="book">
         <div className="inner">
           <h2>35 seats. One Sunday. One working AI agent.</h2>
-          {payment ? <BookLink testId="build-day-pay">Book My Seat — ₹499</BookLink> : <RegistrationForm segment={segment} />}
+          {payment ? <BookLink testId="build-day-pay">Book My Seat — ₹499</BookLink> : <RegistrationForm />}
           <p className="fine">
             {BUILD_DAY_DATE} · 10 AM to 2 PM · Wagle Industrial Estate, Thane West · Lunch included · Working agent or your ₹499 back
           </p>
