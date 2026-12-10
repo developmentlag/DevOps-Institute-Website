@@ -9,6 +9,7 @@ export const LOADERS = {
   privacy: () => import("@/pages/PrivacyPolicy"),
   seo: () => import("@/pages/SeoLanding"),
   notFound: () => import("@/pages/NotFound"),
+  buildDay: () => import("@/pages/AgenticAiBuildDay"),
 };
 
 export function loaderForPath(pathname) {
@@ -19,6 +20,7 @@ export function loaderForPath(pathname) {
   if (pathname === "/contact") return ["contact", LOADERS.contact];
   if (pathname === "/faqs") return ["faqs", LOADERS.faqs];
   if (pathname === "/privacy-policy") return ["privacy", LOADERS.privacy];
+  if (pathname === "/agentic-ai-build-day") return ["buildDay", LOADERS.buildDay];
   if (SEO_ROUTES.some((route) => route.path === pathname && route.path !== "/404")) return ["seo", LOADERS.seo];
   return ["notFound", LOADERS.notFound];
 }

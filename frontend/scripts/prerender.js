@@ -293,6 +293,7 @@ function loadPages() {
     privacy: require("../src/pages/PrivacyPolicy"),
     seo: require("../src/pages/SeoLanding"),
     notFound: require("../src/pages/NotFound"),
+    buildDay: require("../src/pages/AgenticAiBuildDay"),
   };
   const { buildPrerenderPages } = require("../src/data/pageMeta");
   PAGES = buildPrerenderPages();

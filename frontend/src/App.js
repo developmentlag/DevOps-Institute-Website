@@ -21,6 +21,7 @@ const Faqs = lazyPage("faqs", LOADERS.faqs);
 const PrivacyPolicy = lazyPage("privacy", LOADERS.privacy);
 const SeoLanding = lazyPage("seo", LOADERS.seo);
 const NotFound = lazyPage("notFound", LOADERS.notFound);
+const AgenticAiBuildDay = lazyPage("buildDay", LOADERS.buildDay);
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -31,12 +32,14 @@ const ScrollToTop = () => {
 };
 
 export function AppShell() {
+  const { pathname } = useLocation();
+  const buildDay = pathname === "/agentic-ai-build-day";
   return (
     <>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-white overflow-x-clip">
-        <Header />
-        <main className="flex-1">
+      <div className={buildDay ? "min-h-screen bg-white" : "min-h-screen flex flex-col bg-white overflow-x-clip"}>
+        {buildDay ? null : <Header />}
+        <main className={buildDay ? undefined : "flex-1"}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -45,6 +48,7 @@ export function AppShell() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/faqs" element={<Faqs />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="/agentic-ai-build-day" element={<AgenticAiBuildDay />} />
             {SEO_ROUTES.filter((route) => route.path !== "/404").map((route) => (
               <Route key={route.path} path={route.path} element={<SeoLanding />} />
             ))}
@@ -52,11 +56,11 @@ export function AppShell() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
-        <Footer />
-        <div className="h-36" aria-hidden="true" />
+        {buildDay ? null : <Footer />}
+        {buildDay ? null : <div className="h-36" aria-hidden="true" />}
       </div>
-      <StickyFeeBar />
-      <FloatingActions />
+      {buildDay ? null : <StickyFeeBar />}
+      {buildDay ? null : <FloatingActions />}
       <Toaster position="top-center" richColors />
       <Analytics />
       <SiteAnalytics />
