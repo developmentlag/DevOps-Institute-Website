@@ -23,7 +23,7 @@ export const BUILD_DAY_CONFIG = {
 export const BUILD_DAY_PATH = "/agentic-ai-build-day";
 export const BUILD_DAY_TITLE = "Agentic AI Build Day — Thane | DevOps Institute Mumbai";
 export const BUILD_DAY_DESCRIPTION =
-  "A 4-hour, in-person, laptops-open session in Thane where every attendee builds a working AI agent from scratch. ₹499. 35 seats. Lunch included.";
+  "A 4-hour, in-person session in Thane for anyone from an IT background. Build a working AI agent from scratch. ₹499. 35 seats. Lunch included.";
 export const BUILD_DAY_VISIBLE_TEXT = "Stop being the person AI replaces.";
 export const BUILD_DAY_DATE = "Sunday 20 December";
 export const BUILD_DAY_DATE_ISO = "2026-12-20";
@@ -55,27 +55,14 @@ export function isPaymentCheckout(config = BUILD_DAY_CONFIG) {
 }
 
 export const ROLE_OPTIONS = [
-  { value: "tester", label: "Tester" },
-  { value: "support", label: "Support" },
-  { value: "developer", label: "Developer" },
-  { value: "other", label: "Other" },
+  { value: "Testing", label: "Testing" },
+  { value: "Support", label: "Support" },
+  { value: "Development", label: "Development" },
+  { value: "DevOps-Cloud", label: "DevOps-Cloud" },
+  { value: "Other", label: "Other" },
 ];
 
-const ROLE_FROM_SEGMENT = {
-  qa: "tester",
-  support: "support",
-  dev: "developer",
-};
-
-export function segmentFromSearch(search) {
-  const value = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("for") || "";
-  const key = value.toLowerCase();
-  return SEGMENTS[key] ? key : "general";
-}
-
-export function roleFromSegment(segment) {
-  return ROLE_FROM_SEGMENT[segment] || "";
-}
+export const PIXEL_CATEGORY_BEFORE_FORM = "general";
 
 export function roleLabel(value) {
   return ROLE_OPTIONS.find((option) => option.value === value)?.label || value;
@@ -119,49 +106,16 @@ export const BUILD_DAY_RATING = {
 
 export const BUILD_DAY_TESTIMONIALS = TESTIMONIALS;
 
-export const SEGMENTS = {
-  general: {
-    eyebrow: "For testers, support engineers and developers",
-    sub: "This Sunday, build your own AI agent from scratch — in a real Thane classroom, with a trainer beside you.",
-  },
-  qa: {
-    eyebrow: "For software testers",
-    sub: "Testing jobs now ask for AI agents. This Sunday, build one that tests your app — from scratch, in our Thane classroom.",
-  },
-  support: {
-    eyebrow: "For support engineers",
-    sub: "Support jobs now ask for AI agents. This Sunday, build one that resolves tickets on its own — from scratch, in our Thane classroom.",
-  },
-  dev: {
-    eyebrow: "For developers",
-    sub: "Developer jobs now ask for AI agents. This Sunday, build one that talks to your database — from scratch, in our Thane classroom.",
-  },
-};
+export const HERO_EYEBROW = "For anyone from an IT background";
+export const HERO_SUB =
+  "This Sunday, build your own AI agent from scratch — in a real Thane classroom, with a trainer beside you.";
 
-const SHARED_FIT = ["You've watched tutorials but never built anything", "You learn better in a room than on a screen"];
-
-export const FOR_YOU = {
-  general: [
-    "You're a tester, support engineer or developer, and you keep seeing \"AI agents\" in job descriptions",
-    "You want more than a ChatGPT wrapper tutorial",
-    ...SHARED_FIT,
-  ],
-  qa: [
-    "You're a tester wondering where your career goes next",
-    "You've seen \"AI agents\" in job descriptions and don't know where to start",
-    ...SHARED_FIT,
-  ],
-  support: [
-    "You're in L1/L2 or application support and want to move into engineering",
-    "You're tired of being the human behind the ticket queue",
-    ...SHARED_FIT,
-  ],
-  dev: [
-    "You write code every day but haven't built anything with AI yet",
-    "You want more than a ChatGPT wrapper tutorial",
-    ...SHARED_FIT,
-  ],
-};
+export const FOR_YOU = [
+  "You work in IT, across testing, support, development, ops or somewhere nearby, and you keep seeing \"AI agents\" in job descriptions",
+  "You want more than a ChatGPT wrapper tutorial",
+  "You've watched tutorials but never built anything",
+  "You learn better in a room than on a screen",
+];
 
 export const MISSIONS = [
   {
@@ -184,17 +138,12 @@ export const MISSIONS = [
   },
 ];
 
-export function orderedMissions(segment) {
-  if (!MISSIONS.some((mission) => mission.id === segment)) return MISSIONS;
-  return [MISSIONS.find((mission) => mission.id === segment), ...MISSIONS.filter((mission) => mission.id !== segment)];
-}
-
 export const AGENDA = [
   ["10:00", "Settle in, laptop setup, chai"],
   ["10:15", "What an AI agent actually is, no jargon"],
   ["10:30", "Build together: your core agent", "Laptops open"],
   ["11:30", "Break"],
-  ["11:40", "Pick your mission: tester, support or developer", "Laptops open"],
+  ["11:40", "Pick your mission", "Laptops open"],
   ["12:50", "Show and tell: run your agent in front of the room"],
   ["1:30", "What a career in AI engineering looks like, plus our program"],
   ["1:50", "Lunch together"],
@@ -210,8 +159,8 @@ export const BUILD_DAY_FAQS = [
     a: "Basic is enough. If you've written any script or query, you'll keep up.",
   },
   {
-    q: "I'm a tester / support engineer / developer. Will I fit in?",
-    a: "Yes. Everyone builds the same core agent, then picks a mission for their role.",
+    q: "I have an IT background. Will I fit in?",
+    a: "Yes. IT professionals across testing, support, development, ops and more build the same core agent, then pick a mission.",
   },
   {
     q: "Is there an online option?",
