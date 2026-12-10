@@ -1,5 +1,6 @@
 import { COURSES } from "@/data/site";
 import { SEO_ROUTES } from "@/data/seoRoutes";
+import { BUILD_DAY_DESCRIPTION, BUILD_DAY_PATH, BUILD_DAY_TITLE, BUILD_DAY_VISIBLE_TEXT } from "@/data/buildDay";
 
 /** Titles, descriptions and 40–60 word answers for pages that already existed. */
 
@@ -126,5 +127,13 @@ export function buildPrerenderPages() {
     jsonLd: route.jsonLd !== false,
     index: route.index !== false,
   }));
-  return [...STATIC_PAGES.map((page) => ({ ...page, index: true })), ...courses, ...seo];
+  const buildDay = {
+    route: BUILD_DAY_PATH,
+    text: BUILD_DAY_VISIBLE_TEXT,
+    title: BUILD_DAY_TITLE,
+    description: BUILD_DAY_DESCRIPTION,
+    jsonLd: true,
+    index: true,
+  };
+  return [...STATIC_PAGES.map((page) => ({ ...page, index: true })), buildDay, ...courses, ...seo];
 }

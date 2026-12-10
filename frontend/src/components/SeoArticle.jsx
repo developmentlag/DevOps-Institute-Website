@@ -128,6 +128,7 @@ function SitemapBlock() {
         { href: "/about", label: "About" },
         { href: "/contact", label: "Contact" },
         { href: "/faqs", label: "FAQs" },
+        { href: "/agentic-ai-build-day", label: "Agentic AI Build Day, Thane" },
         ...TRUST_ROUTES.map((route) => ({ href: route.path, label: route.h1 })),
       ],
     },

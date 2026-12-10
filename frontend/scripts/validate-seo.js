@@ -98,7 +98,15 @@ function main() {
     if (html.includes("TODO") || /not in the repository/i.test(html)) {
       failures.push(`${route} contains a developer note (TODO or "not in the repository")`);
     }
-    const priceScan = withoutApprovedEmi(decode(html));
+    let priceScan = withoutApprovedEmi(decode(html));
+    if (route === "/agentic-ai-build-day") {
+      // Owner-fixed seat price for this event only. Every other price still fails,
+      // including on this route, and other routes are unchanged.
+      priceScan = priceScan
+        .replace(/₹\s*499\b/g, "")
+        .replace(/&#8377;\s*499\b/g, "")
+        .replace(/&#x20B9;\s*499\b/gi, "");
+    }
     if (/24999|priceCurrency|₹\s*\d/.test(priceScan)) failures.push(`${route} contains a price`);
     if (!html.includes("https://devopsinstitutemumbai.co.in/")) failures.push(`${route} missing Thane link`);
 
