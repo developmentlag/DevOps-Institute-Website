@@ -45,6 +45,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-wrap: nowrap;
 }
 
 .build-day .brand-id {
@@ -70,17 +71,24 @@
 .build-day .brand-actions {
   display: flex;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 12px;
   flex: none;
 }
 .build-day .brand-call {
   display: none;
   align-items: center;
+  flex-wrap: nowrap;
   gap: 14px;
   font-size: 14px;
   font-weight: 700;
+  white-space: nowrap;
 }
-.build-day .brand-call a { color: var(--accent); text-decoration: none; }
+.build-day .brand-call a {
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
 
 .build-day .hero {
   max-width: 1120px;
@@ -174,13 +182,15 @@
   width: 100%;
   max-width: none;
 }
-.build-day .btn-header {
+.build-day a.btn.btn-header {
   width: auto;
   max-width: none;
+  height: 44px;
   min-height: 44px;
   margin-top: 0;
   padding: 0 14px;
   font-size: 15px;
+  line-height: 1;
   flex: none;
   white-space: nowrap;
 }
@@ -642,4 +652,7 @@
   .build-day .brand-call { display: flex; }
   .build-day .hero, .build-day .section { padding-left: 20px; padding-right: 20px; }
   .build-day .mbar { padding: 8px 24px; }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  .build-day .brand-call-number { display: none; }
 }
