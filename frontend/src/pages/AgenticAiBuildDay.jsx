@@ -137,8 +137,6 @@ function RegistrationForm({ segment }) {
     setError("");
     const pageUrl = window.location.href;
     const waUrl = buildDayWhatsAppUrl({ name: nameTrimmed, phone: phoneTrimmed, role, pageUrl });
-    const currentSegment = segmentNow();
-    trackPixel("Purchase", pixelParams(currentSegment));
     const opened = window.open(waUrl, "_blank", "noopener,noreferrer");
     setDone({ waUrl, name: nameTrimmed, opened: Boolean(opened) });
     const message = [BUILD_DAY_WHATSAPP_LABEL, `Role: ${roleLabel(role)}`, `Page: ${pageUrl}`].join("\n");
@@ -418,12 +416,12 @@ export default function AgenticAiBuildDay() {
             <div className="step">
               <div className="num">2</div>
               <h3>Show up Sunday at 10 with your laptop</h3>
-              <p>We send setup steps after you book.</p>
+              <p>We send setup steps after you book. Coffee and high tea are on us.</p>
             </div>
             <div className="step">
               <div className="num">3</div>
               <h3>Leave with a working AI agent</h3>
-              <p>Running on your machine, yours to keep. Lunch is on us.</p>
+              <p>Running on your machine, yours to keep.</p>
             </div>
           </div>
           <SectionCta testId="build-day-after-steps" />
@@ -586,7 +584,7 @@ export default function AgenticAiBuildDay() {
         <div className="wrap-narrow">
           <p className="label">The day</p>
           <h2 className="h2">
-            <time dateTime={BUILD_DAY_DATE_ISO}>{BUILD_DAY_DATE}</time>, 10 AM to 2 PM
+            <time dateTime={BUILD_DAY_DATE_ISO}>{BUILD_DAY_DATE}</time>, 10 AM to 2:00 PM
           </h2>
           <div className="day">
             {AGENDA.map(([time, label, tag]) => (
@@ -642,7 +640,7 @@ export default function AgenticAiBuildDay() {
             </div>
           </div>
           <p className="note">
-            <strong>About the 1:30 slot:</strong> we'll spend 20 minutes on what a career in AI engineering looks like and our full program. If it's not for you, no problem. You still leave with a working agent, everything you built, and a full stomach.
+            <strong>About the 1:30 slot:</strong> we'll spend 20 minutes on what a career in AI engineering looks like and our full program. If it's not for you, no problem. You still leave with a working agent and everything you built.
           </p>
           <SectionCta testId="build-day-after-trainer" />
         </div>
@@ -737,7 +735,7 @@ export default function AgenticAiBuildDay() {
           <h2>35 seats. One Sunday. One working AI agent.</h2>
           {payment ? <BookLink testId="build-day-pay">Book My Seat — ₹499</BookLink> : <RegistrationForm segment={segment} />}
           <p className="fine">
-            {BUILD_DAY_DATE} · 10 AM to 2 PM · Wagle Industrial Estate, Thane West · Lunch included · Working agent or your ₹499 back
+            {BUILD_DAY_DATE} · 10 AM to 2:00 PM · Wagle Industrial Estate, Thane West · Coffee & high tea on us · Working agent or your ₹499 back
           </p>
           <div className="contact-row">
             <a href={BUILD_DAY_PHONE_TEL} data-testid="build-day-call">

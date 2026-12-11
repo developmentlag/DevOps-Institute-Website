@@ -8,7 +8,7 @@ import { MENTORS } from "@/data/mentors";
  * bookingUrl stays "[PAYMENT LINK]" until the ₹499 payment link exists.
  * purchaseOn:
  *   "form"    — Book scrolls to the registration form. A valid submit opens
- *               WhatsApp and fires Meta Purchase on this page.
+ *               WhatsApp. It does not fire Meta Purchase.
  *   "payment" — takes effect only when bookingUrl is a real link. The form
  *               is hidden, Book opens that link, and Purchase is not fired
  *               here. Fire Purchase on the payment-success page instead.
@@ -23,7 +23,7 @@ export const BUILD_DAY_CONFIG = {
 export const BUILD_DAY_PATH = "/agentic-ai-build-day";
 export const BUILD_DAY_TITLE = "Agentic AI Build Day — Thane | DevOps Institute Mumbai";
 export const BUILD_DAY_DESCRIPTION =
-  "A 4-hour, in-person, laptops-open session in Thane where every attendee builds a working AI agent from scratch. ₹499. 35 seats. Lunch included.";
+  "A 4-hour, in-person, laptops-open session in Thane where every attendee builds a working AI agent from scratch. ₹499. 35 seats. Coffee and high tea on us.";
 export const BUILD_DAY_VISIBLE_TEXT = "Stop being the person AI replaces.";
 export const BUILD_DAY_DATE = "Sunday 20 December";
 export const BUILD_DAY_DATE_ISO = "2026-12-20";
@@ -190,20 +190,19 @@ export function orderedMissions(segment) {
 }
 
 export const AGENDA = [
-  ["10:00", "Settle in, laptop setup, chai"],
+  ["10:00", "Settle in, laptop setup, coffee"],
   ["10:15", "What an AI agent actually is, no jargon"],
   ["10:30", "Build together: your core agent", "Laptops open"],
   ["11:30", "Break"],
   ["11:40", "Pick your mission: tester, support or developer", "Laptops open"],
   ["12:50", "Show and tell: run your agent in front of the room"],
-  ["1:30", "What a career in AI engineering looks like, plus our program"],
-  ["1:50", "Lunch together"],
+  ["1:30", "What a career in AI engineering looks like + our program"],
 ];
 
 export const BUILD_DAY_FAQS = [
   {
     q: "What do I need to bring?",
-    a: "A laptop with at least 8GB RAM. We send setup steps after you book.",
+    a: "A laptop with at least 8GB RAM and its charger. We send setup steps after you book. Coffee and high tea are on us.",
   },
   {
     q: "Do I need to know Python?",
@@ -216,10 +215,6 @@ export const BUILD_DAY_FAQS = [
   {
     q: "Is there an online option?",
     a: "No. That's the point.",
-  },
-  {
-    q: "Is lunch really included?",
-    a: "Yes.",
   },
   {
     q: "Can I get a refund?",
