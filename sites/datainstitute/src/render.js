@@ -224,26 +224,32 @@ function photo(page) {
 
 function mentors() {
   const cards = MENTORS.map((mentor) => {
-    const where = mentor.employer || mentor.former || "";
-    return `<li id="${esc(mentor.slug)}" class="rounded-xl border ${mentor.highlight ? "border-blue-300 ring-2 ring-blue-100" : "border-slate-200"} bg-white p-5">
-      <div class="flex items-start gap-4">
-        <img src="/mentors/${esc(mentor.slug)}.jpg" width="96" height="96" alt="" class="h-16 w-16 rounded-full object-cover">
-        <div>
-          <h3 class="font-heading text-lg font-bold text-slate-900">${esc(mentor.name)}</h3>
-          <p class="mt-1 text-sm text-slate-700">${esc(mentor.headline)}</p>
-          ${mentor.experience ? `<p class="mt-1 text-sm font-medium text-slate-800">${esc(mentor.experience)}</p>` : ""}
-          ${where ? `<p class="mt-1 text-sm text-slate-700">${esc(where)}</p>` : ""}
-          ${mentor.highlight ? `<p class="mt-2 inline-flex rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-800">Data and AI practitioner on the published profile</p>` : ""}
-        </div>
+    const employerLine = mentor.employer
+      ? `<p class="mt-1 text-sm text-slate-700">Current employer: ${esc(mentor.employer)}</p>`
+      : mentor.former
+        ? `<p class="mt-1 text-sm text-slate-700">${esc(mentor.former)}</p>`
+        : "";
+    return `<li id="${esc(mentor.slug)}" class="flex min-h-[160px] items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+      <img src="/mentors/${esc(mentor.slug)}.jpg" width="64" height="64" alt="${esc(mentor.name)} portrait" loading="lazy" decoding="async" class="h-16 w-16 shrink-0 rounded-full object-cover">
+      <div class="min-w-0 flex-1">
+        <h3 class="font-heading text-base font-bold leading-tight text-slate-900">${esc(mentor.name)}</h3>
+        <p class="mt-1 text-sm leading-snug text-slate-600">${esc(mentor.jobTitle)}</p>
+        ${employerLine}
+        <p class="mt-1"><a class="text-sm font-semibold leading-snug text-blue-700 hover:text-blue-800" href="${esc(mentor.linkedin)}" target="_blank" rel="noopener nofollow">${esc(mentor.name)} on LinkedIn</a></p>
       </div>
-      <ul class="mt-3 flex flex-wrap gap-2">${mentor.expertise.map((item) => `<li class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800">${esc(item)}</li>`).join("")}</ul>
-      <p class="mt-3 text-sm leading-relaxed text-slate-600">${esc(mentor.detail)}</p>
-      <p class="mt-3"><a class="text-sm font-semibold text-blue-700 hover:text-blue-800" href="${esc(mentor.linkedin)}">${esc(mentor.name)} on LinkedIn</a></p>
     </li>`;
   }).join("");
-  return `<section class="mt-10" id="mentors"><h2 class="font-heading text-2xl font-bold text-slate-900">Mentors from sister brand DevOps Institute</h2>
-    <p class="mt-3 text-slate-700">Names, titles and LinkedIn URLs are the verified DevOps Institute profiles. Highlighted cards are the data-platform and AI practitioners. Roles are shown honestly and are not data engineering outcomes.</p>
-    <ul class="mt-6 space-y-4">${cards}</ul></section>`;
+  return `<section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" id="mentors" data-testid="mentors-section">
+    <div class="flex flex-col justify-between gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-end">
+      <div>
+        <h2 class="font-heading text-2xl font-bold tracking-tight text-slate-900">Learn from industry mentors</h2>
+        <p class="mt-1 text-sm text-slate-500 sm:text-base">Working engineers from top tech companies leading practical classroom labs</p>
+      </div>
+      <a href="/mentors" class="hidden whitespace-nowrap text-sm font-semibold text-blue-700 hover:text-blue-800 sm:inline-flex">Meet all mentors &rarr;</a>
+    </div>
+    <ul class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">${cards}</ul>
+    <p class="mt-5 sm:hidden"><a href="/mentors" class="text-sm font-semibold text-blue-700 hover:text-blue-800">Meet all mentors &rarr;</a></p>
+  </section>`;
 }
 
 function cloudAIContext() {
@@ -614,7 +620,6 @@ sections: [
     ],
   },
 ],
-mentors: false,
 showCohort: false,
 showGallery: false,
 showKeyFacts: false,
