@@ -366,7 +366,7 @@ export default function AgenticAiBuildDay() {
         <div className="brand-actions">
           <div className="brand-call">
             <a href={BUILD_DAY_PHONE_TEL} data-testid="build-day-header-call">
-              Call {BUILD_DAY_PHONE_DISPLAY}
+              Call<span className="brand-call-number"> {BUILD_DAY_PHONE_DISPLAY}</span>
             </a>
             <a href={BUILD_DAY_WHATSAPP_INTRO} target="_blank" rel="noopener noreferrer">
               WhatsApp
