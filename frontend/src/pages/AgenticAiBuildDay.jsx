@@ -733,7 +733,7 @@ export default function AgenticAiBuildDay() {
       <section className="final dark" id="book">
         <div className="inner">
           <h2>35 seats. One Sunday. One working AI agent.</h2>
-          {payment ? <BookLink testId="build-day-pay">Book My Seat — ₹499</BookLink> : <RegistrationForm segment={segment} />}
+          {payment ? <BookLink testId="build-day-pay">Pay ₹499 & book your seat</BookLink> : <RegistrationForm segment={segment} />}
           <p className="fine">
             {BUILD_DAY_DATE} · 10 AM to 2:00 PM · Wagle Industrial Estate, Thane West · Coffee & high tea on us · Working agent or your ₹499 back
           </p>

@@ -5,19 +5,20 @@ import { MENTORS } from "@/data/mentors";
 /**
  * Agentic AI Build Day.
  *
- * bookingUrl stays "[PAYMENT LINK]" until the ₹499 payment link exists.
+ * bookingUrl is the ₹499 Jodo payment page.
  * purchaseOn:
  *   "form"    — Book scrolls to the registration form. A valid submit opens
  *               WhatsApp. It does not fire Meta Purchase.
- *   "payment" — takes effect only when bookingUrl is a real link. The form
- *               is hidden, Book opens that link, and Purchase is not fired
- *               here. Fire Purchase on the payment-success page instead.
+ *   "payment" — bookingUrl is live. The form is hidden. Every Book button,
+ *               including the pay button in #book, opens bookingUrl and fires
+ *               InitiateCheckout. Purchase is not fired on this page. Fire
+ *               Purchase on the payment-success page instead.
  */
 export const BUILD_DAY_CONFIG = {
-  bookingUrl: "[PAYMENT LINK]",
+  bookingUrl: "https://pay.jodo.in/pages/hBnEhzG7T69da7pe",
   metaPixelId: "1173828687057674",
   showStickyBarAfterPx: 700,
-  purchaseOn: "form",
+  purchaseOn: "payment",
 };
 
 export const BUILD_DAY_PATH = "/agentic-ai-build-day";
