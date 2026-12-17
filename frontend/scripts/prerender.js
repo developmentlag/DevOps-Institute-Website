@@ -294,6 +294,10 @@ function loadPages() {
     seo: require("../src/pages/SeoLanding"),
     notFound: require("../src/pages/NotFound"),
     buildDay: require("../src/pages/AgenticAiBuildDay"),
+    powaiAndheri: require("../src/pages/DevopsCoursePowaiAndheriEast"),
+    powaiFees: require("../src/pages/DevopsCourseFeesPowai"),
+    placementMumbai: require("../src/pages/DevopsCourseWithPlacementMumbai"),
+    cloudCerts: require("../src/pages/AwsAzureGcpDevopsCertification"),
   };
   const { buildPrerenderPages } = require("../src/data/pageMeta");
   PAGES = buildPrerenderPages();

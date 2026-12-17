@@ -10,6 +10,10 @@ export const LOADERS = {
   seo: () => import("@/pages/SeoLanding"),
   notFound: () => import("@/pages/NotFound"),
   buildDay: () => import("@/pages/AgenticAiBuildDay"),
+  powaiAndheri: () => import("@/pages/DevopsCoursePowaiAndheriEast"),
+  powaiFees: () => import("@/pages/DevopsCourseFeesPowai"),
+  placementMumbai: () => import("@/pages/DevopsCourseWithPlacementMumbai"),
+  cloudCerts: () => import("@/pages/AwsAzureGcpDevopsCertification"),
 };
 
 export function loaderForPath(pathname) {
@@ -21,6 +25,10 @@ export function loaderForPath(pathname) {
   if (pathname === "/faqs") return ["faqs", LOADERS.faqs];
   if (pathname === "/privacy-policy") return ["privacy", LOADERS.privacy];
   if (pathname === "/agentic-ai-build-day") return ["buildDay", LOADERS.buildDay];
+  if (pathname === "/devops-course-powai-andheri-east") return ["powaiAndheri", LOADERS.powaiAndheri];
+  if (pathname === "/devops-course-fees-powai") return ["powaiFees", LOADERS.powaiFees];
+  if (pathname === "/devops-course-with-placement-mumbai") return ["placementMumbai", LOADERS.placementMumbai];
+  if (pathname === "/aws-azure-gcp-devops-certification") return ["cloudCerts", LOADERS.cloudCerts];
   if (SEO_ROUTES.some((route) => route.path === pathname && route.path !== "/404")) return ["seo", LOADERS.seo];
   return ["notFound", LOADERS.notFound];
 }

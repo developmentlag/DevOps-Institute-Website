@@ -107,6 +107,19 @@ function main() {
         .replace(/&#8377;\s*499\b/g, "")
         .replace(/&#x20B9;\s*499\b/gi, "");
     }
+    if (route === "/devops-course-fees-powai") {
+      // Published list fee and the online-cohort range named on this page only.
+      priceScan = priceScan
+        .replace(/₹\s*65,000\b/g, "")
+        .replace(/&#8377;\s*65,000\b/g, "")
+        .replace(/&#x20B9;\s*65,000\b/gi, "")
+        .replace(/₹\s*1\.5L/g, "")
+        .replace(/&#8377;\s*1\.5L/g, "")
+        .replace(/&#x20B9;\s*1\.5L/gi, "")
+        .replace(/₹\s*3L\+/g, "")
+        .replace(/&#8377;\s*3L\+/g, "")
+        .replace(/&#x20B9;\s*3L\+/gi, "");
+    }
     if (/24999|priceCurrency|₹\s*\d/.test(priceScan)) failures.push(`${route} contains a price`);
     if (!html.includes("https://devopsinstitutemumbai.co.in/")) failures.push(`${route} missing Thane link`);
 

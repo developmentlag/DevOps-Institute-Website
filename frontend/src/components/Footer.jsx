@@ -191,6 +191,18 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-slate-800">
+        <nav aria-label="Quick Guides" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6" data-testid="footer-quick-guides">
+          <p className="font-heading font-bold text-white text-sm uppercase tracking-wider">Quick Guides</p>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <li><Link to="/devops-course-powai-andheri-east" className="hover:text-sky-400">Powai &amp; Andheri East</Link></li>
+            <li><Link to="/devops-course-fees-powai" className="hover:text-sky-400">Course Fees</Link></li>
+            <li><Link to="/devops-course-with-placement-mumbai" className="hover:text-sky-400">Placement Assistance</Link></li>
+            <li><Link to="/aws-azure-gcp-devops-certification" className="hover:text-sky-400">AWS/Azure/GCP Certifications</Link></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div className="border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col gap-3 text-xs text-slate-500">
           <p data-testid="footer-placement-disclaimer" className="max-w-4xl leading-relaxed text-slate-400">
             {PLACEMENT_DISCLAIMER}
