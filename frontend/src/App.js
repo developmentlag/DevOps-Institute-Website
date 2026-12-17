@@ -22,6 +22,10 @@ const PrivacyPolicy = lazyPage("privacy", LOADERS.privacy);
 const SeoLanding = lazyPage("seo", LOADERS.seo);
 const NotFound = lazyPage("notFound", LOADERS.notFound);
 const AgenticAiBuildDay = lazyPage("buildDay", LOADERS.buildDay);
+const DevopsCoursePowaiAndheriEast = lazyPage("powaiAndheri", LOADERS.powaiAndheri);
+const DevopsCourseFeesPowai = lazyPage("powaiFees", LOADERS.powaiFees);
+const DevopsCourseWithPlacementMumbai = lazyPage("placementMumbai", LOADERS.placementMumbai);
+const AwsAzureGcpDevopsCertification = lazyPage("cloudCerts", LOADERS.cloudCerts);
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -49,6 +53,10 @@ export function AppShell() {
             <Route path="/faqs" element={<Faqs />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/agentic-ai-build-day" element={<AgenticAiBuildDay />} />
+            <Route path="/devops-course-powai-andheri-east" element={<DevopsCoursePowaiAndheriEast />} />
+            <Route path="/devops-course-fees-powai" element={<DevopsCourseFeesPowai />} />
+            <Route path="/devops-course-with-placement-mumbai" element={<DevopsCourseWithPlacementMumbai />} />
+            <Route path="/aws-azure-gcp-devops-certification" element={<AwsAzureGcpDevopsCertification />} />
             {SEO_ROUTES.filter((route) => route.path !== "/404").map((route) => (
               <Route key={route.path} path={route.path} element={<SeoLanding />} />
             ))}

@@ -43,3 +43,13 @@
 - DevOps Institute deliberately operates from a Grade-A managed corporate workspace at Lodha Supremus, B 1307, Saki Vihar Rd, Tunga Village, Chandivali, Powai, Mumbai 400072.
 - The institute absorbs higher deposits and ongoing rents than standalone coaching rooms so students receive enterprise-grade infrastructure, Mac/modern workstation exposure, and daily networking alongside working tech teams.
 - Like prominent funded Indian tech/business schools (e.g., Scaler, Mesa), this coworking model is a deliberate student-first choice—offered at roughly 1/20th of their tuition cost.
+
+## Powai Classroom Program
+- Four-month classroom program at Lodha Supremus, B 1307, Saki Vihar Rd, Tunga Village, Chandivali, Powai, Mumbai, Maharashtra 400072.
+- List fee reference: ~₹65,000. Small classroom batches of 20–25 students. Weekday and weekend schedules.
+- Live hands-on labs across AWS, Azure, GCP, Kubernetes and Terraform, with lifetime access to recorded sessions.
+- [Homepage](https://www.devopsinstitute.co.in/)
+- [Powai and Andheri East guide](https://www.devopsinstitute.co.in/devops-course-powai-andheri-east)
+- [DevOps course fees in Powai](https://www.devopsinstitute.co.in/devops-course-fees-powai)
+- [DevOps course with placement in Mumbai](https://www.devopsinstitute.co.in/devops-course-with-placement-mumbai)
+- [AWS, Azure and GCP certification labs](https://www.devopsinstitute.co.in/aws-azure-gcp-devops-certification)

@@ -135,5 +135,44 @@ export function buildPrerenderPages() {
     jsonLd: true,
     index: true,
   };
-  return [...STATIC_PAGES.map((page) => ({ ...page, index: true })), buildDay, ...courses, ...seo];
+  return [...STATIC_PAGES.map((page) => ({ ...page, index: true })), buildDay, ...GEO_GUIDE_PAGES, ...courses, ...seo];
 }
+
+export const GEO_GUIDE_PAGES = [
+  {
+    route: "/devops-course-powai-andheri-east",
+    text: "DevOps Course for Powai, Saki Naka and Andheri East",
+    title: "Powai and Andheri East DevOps Classroom",
+    description:
+      "Reach the Chandivali classroom from Saki Naka Metro, Hiranandani, Andheri East, Marol or Ghatkopar West. Call 083695 18569.",
+    jsonLd: true,
+    index: true,
+  },
+  {
+    route: "/devops-course-fees-powai",
+    text: "DevOps Course Fees for the Powai Classroom",
+    title: "DevOps Course Fees in Powai Classroom",
+    description:
+      "About ₹65,000 for four months of live Powai classroom labs, batches of 20 to 25, recordings and EMI. Call 083695 18569.",
+    jsonLd: true,
+    index: true,
+  },
+  {
+    route: "/devops-course-with-placement-mumbai",
+    text: "DevOps Course with Placement Support in Mumbai",
+    title: "DevOps Placement Support in Mumbai",
+    description:
+      "Powai placement support covers resumes, GitHub audits, mock interviews and referrals after the published attendance rule. Call 083695 18569.",
+    jsonLd: true,
+    index: true,
+  },
+  {
+    route: "/aws-azure-gcp-devops-certification",
+    text: "AWS, Azure and GCP Certification Training in Powai",
+    title: "AWS, Azure and GCP Labs in Powai",
+    description:
+      "Hands-on AWS, Azure and GCP certification labs in Powai. Book exam vouchers with the vendor, not the classroom. Call 083695 18569.",
+    jsonLd: true,
+    index: true,
+  },
+];
