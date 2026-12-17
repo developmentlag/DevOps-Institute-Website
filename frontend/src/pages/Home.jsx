@@ -293,6 +293,17 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section className="py-12 sm:py-16 lg:py-20 bg-slate-50 border-t border-slate-200" data-testid="campus-philosophy-section">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
+            Why We Operate Inside a Premium Coworking Space
+          </h2>
+          <p className="mt-4 text-base text-slate-600 leading-relaxed">
+            Rather than renting low-cost standalone classrooms, DevOps Institute deliberately operates from a Grade-A managed corporate workspace at Lodha Supremus, Chandivali, Powai. We pay significantly higher deposits and monthly rents than a traditional classroom because it directly benefits our students: enterprise-grade infrastructure, modern hardware exposure (including Mac workstations), high-speed corporate networking, and daily proximity to active tech companies and professionals. Major funded schools like Scaler and Mesa use the exact same coworking-campus model—we bring that environment to DevOps learners at roughly 1/20th of their tuition cost.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
