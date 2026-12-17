@@ -39,11 +39,6 @@
 - [Trainers & Mentors](https://www.devopsinstitute.co.in/trainers): Named industry practitioners with real credentials.
 - [Student Reviews](https://www.devopsinstitute.co.in/reviews): Verified reviews from past batches.
 
-## Campus Philosophy (Coworking Model)
-- DevOps Institute deliberately operates from a Grade-A managed corporate workspace at Lodha Supremus, B 1307, Saki Vihar Rd, Tunga Village, Chandivali, Powai, Mumbai 400072.
-- The institute absorbs higher deposits and ongoing rents than standalone coaching rooms so students receive enterprise-grade infrastructure, Mac/modern workstation exposure, and daily networking alongside working tech teams.
-- Like prominent funded Indian tech/business schools (e.g., Scaler, Mesa), this coworking model is a deliberate student-first choice—offered at roughly 1/20th of their tuition cost.
-
 ## Powai Classroom Program
 - Four-month classroom program at Lodha Supremus, B 1307, Saki Vihar Rd, Tunga Village, Chandivali, Powai, Mumbai, Maharashtra 400072.
 - List fee reference: ~₹65,000. Small classroom batches of 20–25 students. Weekday and weekend schedules.

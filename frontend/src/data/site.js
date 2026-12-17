@@ -1014,14 +1014,6 @@ export const HOME_FAQS = [
     q: "How can I contact DevOps Institute?",
     a: `You can call us directly on ${PHONE} or visit us at ${ADDRESS}. You can also submit the enquiry form on this website and our team will call you back.`,
   },
-  {
-    q: "Why does DevOps Institute operate inside a managed coworking space instead of a standalone building?",
-    a: "We intentionally choose a Grade-A coworking ecosystem at Lodha Supremus, Powai—despite significantly higher deposits and rents than standalone classrooms—so students train in a real corporate environment with enterprise infrastructure, modern hardware (including Macs), and daily networking alongside working tech teams. Leading funded institutions like Scaler and Mesa follow this same model; we deliver it at roughly 1/20th of their cost.",
-  },
-  {
-    q: "Is a coworking-based training campus legitimate and verifiable?",
-    a: "Yes. Operating inside a Grade-A corporate workspace is a deliberate investment in student outcomes, not a temporary arrangement. Prospective students and parents are encouraged to visit our Powai campus in person to tour the labs, meet mentors, and sit in on a demo class.",
-  },
 ];
 
 export const ALL_FAQS = [
